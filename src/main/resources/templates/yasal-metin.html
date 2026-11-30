@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Yasal Metin | PetShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/auth.css}" href="/css/auth.css">
+</head>
+<body>
+<main class="auth-sayfa yasal">
+
+    <a th:href="@{/}" href="/" class="auth-logo"><i class="fa-solid fa-paw"></i> PetShop</a>
+
+    <h1 class="auth-baslik" th:text="${baslik}">Başlık</h1>
+
+    <div class="bildirim bilgi">
+        <strong>Önemli:</strong> Bu metin örnek bir taslaktır. Yayına almadan önce firmanızın ticari unvanı, adresi, MERSİS ve iletişim
+        bilgileriyle güncellenmeli ve bir hukuk danışmanına kontrol ettirilmelidir.
+    </div>
+
+    <!-- ===================== ÜYELİK SÖZLEŞMESİ ===================== -->
+    <section th:if="${sayfa == 'sozlesme'}">
+        <h2>1. Taraflar</h2>
+        <p>Bu sözleşme, PetShop (Altınşehir Mah. / Adıyaman) ("PetShop") ile internet sitesine üye olan kişi ("Üye") arasında, üyelik formunun onaylanmasıyla elektronik ortamda kurulur.</p>
+
+        <h2>2. Konu</h2>
+        <p>Sözleşmenin konusu, Üye'nin PetShop internet sitesinden evcil hayvan ürünlerini incelemesi, sepet oluşturması ve sipariş vermesi ile bu süreçlerde tarafların hak ve yükümlülüklerinin belirlenmesidir.</p>
+
+        <h2>3. Üyelik Koşulları</h2>
+        <ul>
+            <li>Üyelik için 18 yaşını doldurmuş olmak gerekir.</li>
+            <li>Üye, kayıt sırasında verdiği bilgilerin doğru ve güncel olduğunu kabul eder.</li>
+            <li>Bir e-posta adresiyle yalnızca bir üyelik oluşturulabilir.</li>
+        </ul>
+
+        <h2>4. Hesap Güvenliği</h2>
+        <p>Üye, şifresinin gizliliğinden kendisi sorumludur. Hesabının yetkisiz kullanıldığını fark ettiğinde PetShop'u gecikmeden bilgilendirmelidir. Hesabı üzerinden yapılan işlemler Üye tarafından yapılmış sayılır.</p>
+
+        <h2>5. Sipariş ve Ödeme</h2>
+        <p>Sitede gösterilen fiyatlar Türk Lirası cinsindendir. Siparişler stok durumuna bağlıdır; stokta bulunmayan ürünler için sipariş onaylanmayabilir. Sipariş, PetShop'un onayıyla kesinleşir ve teslimat süreci başlar. Tüketicinin cayma hakkı ve iade koşulları 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve ilgili yönetmeliklere tabidir.</p>
+
+        <h2>6. Yapay Zekâ Danışman</h2>
+        <p>Sitedeki yapay zekâ danışman, ürün seçiminde yardımcı olmak amacıyla genel bilgi sunar. Verdiği öneriler bilgilendirme amaçlıdır; veteriner hekim muayenesi veya tavsiyesinin yerine geçmez. Evcil hayvanınızın sağlığıyla ilgili durumlarda mutlaka bir veteriner hekime başvurunuz.</p>
+
+        <h2>7. Fikri Mülkiyet</h2>
+        <p>Sitedeki tüm içerik, görsel, logo ve yazılım PetShop'a veya lisans verenlerine aittir; izinsiz kopyalanamaz, çoğaltılamaz ve ticari amaçla kullanılamaz.</p>
+
+        <h2>8. Üyeliğin Sona Ermesi</h2>
+        <p>Üye dilediği zaman üyeliğini sonlandırabilir. PetShop, sözleşmeye veya mevzuata aykırı davranan üyelerin üyeliğini askıya alma ya da sona erdirme hakkını saklı tutar.</p>
+
+        <h2>9. Uyuşmazlıkların Çözümü</h2>
+        <p>Bu sözleşmeden doğan uyuşmazlıklarda, Ticaret Bakanlığı'nca her yıl belirlenen parasal sınırlar dâhilinde Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri yetkilidir.</p>
+
+        <h2>10. Yürürlük</h2>
+        <p>Üye, üyelik formunda sözleşmeyi okuyup kabul ettiğini beyan ettiği anda sözleşme yürürlüğe girer.</p>
+    </section>
+
+    <!-- ===================== KVKK AYDINLATMA METNİ ===================== -->
+    <section th:if="${sayfa == 'kvkk'}">
+        <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, kişisel verileriniz aşağıda açıklanan kapsamda işlenmektedir.</p>
+
+        <h2>1. Veri Sorumlusu</h2>
+        <p>PetShop, Altınşehir Mah. / Adıyaman. Telefon: 0 (212) 123 62 55. [Ticari unvan ve iletişim e-posta adresi eklenecek]</p>
+
+        <h2>2. İşlenen Kişisel Veriler</h2>
+        <ul>
+            <li><strong>Kimlik ve iletişim:</strong> ad, soyad, e-posta adresi, telefon, teslimat adresi</li>
+            <li><strong>Müşteri işlemi:</strong> sepet, sipariş ve teslimat bilgileri</li>
+            <li><strong>İşlem güvenliği:</strong> şifrenizin şifrelenmiş (hash) hâli, oturum ve erişim kayıtları</li>
+            <li><strong>Yapay zekâ danışman:</strong> danışmana yazdığınız mesajlar ve verilen yanıtlar</li>
+            <li><strong>Pazarlama (yalnızca onay verirseniz):</strong> ticari elektronik ileti tercihiniz</li>
+        </ul>
+
+        <h2>3. Kişisel Verilerin İşlenme Amaçları</h2>
+        <ul>
+            <li>Üyelik işlemlerinin yürütülmesi ve hesap güvenliğinin sağlanması</li>
+            <li>Siparişlerin alınması, hazırlanması, teslim edilmesi ve iade/değişim süreçleri</li>
+            <li>Yapay zekâ danışman hizmetinin sunulması ve iyileştirilmesi</li>
+            <li>Yasal yükümlülüklerin yerine getirilmesi</li>
+            <li>Açık rızanız varsa kampanya ve tanıtım iletilerinin gönderilmesi</li>
+        </ul>
+
+        <h2>4. Hukuki Sebepler</h2>
+        <p>Verileriniz; sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması, hukuki yükümlülüğün yerine getirilmesi ve meşru menfaat sebeplerine (KVKK m.5/2) dayanılarak; ticari elektronik ileti gönderimi için ise açık rızanıza dayanılarak işlenir.</p>
+
+        <h2>5. Verilerin Aktarılması</h2>
+        <p>Verileriniz; siparişin teslimi için kargo firmalarına, ödeme işlemleri için ödeme kuruluşlarına, hizmet aldığımız bilişim altyapı sağlayıcılarına ve yasal olarak yetkili kamu kurum ve kuruluşlarına, gerekli olduğu ölçüde aktarılabilir.</p>
+
+        <h2>6. Toplama Yöntemi ve Saklama Süresi</h2>
+        <p>Verileriniz, internet sitesindeki üyelik ve sipariş formları ile site kullanımınız sırasında elektronik ortamda toplanır. İlgili mevzuatta öngörülen veya işleme amacı için gerekli süre boyunca saklanır, sürenin sonunda silinir, yok edilir veya anonim hâle getirilir.</p>
+
+        <h2>7. Haklarınız (KVKK m.11)</h2>
+        <ul>
+            <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse bilgi talep etme</li>
+            <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme</li>
+            <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme</li>
+            <li>Eksik veya yanlış işlenmişse düzeltilmesini isteme</li>
+            <li>Kanunda öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme</li>
+            <li>İşlemenin kanuna aykırı olması hâlinde zarara uğramanız durumunda zararın giderilmesini talep etme</li>
+        </ul>
+        <p>Bu haklarınızı kullanmak için yukarıdaki iletişim bilgilerinden bize yazılı olarak başvurabilirsiniz.</p>
+    </section>
+
+    <!-- ===================== TİCARİ ELEKTRONİK İLETİ ONAYI ===================== -->
+    <section th:if="${sayfa == 'ticari'}">
+        <h2>Onayın Kapsamı</h2>
+        <p>6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun kapsamında, bu onayı vermeniz hâlinde PetShop; kampanya, indirim, yeni ürün ve tanıtım içerikli ticari elektronik iletileri, üyelik sırasında bildirdiğiniz e-posta adresinize ve (varsa) telefon numaranıza gönderebilir.</p>
+
+        <h2>Onay İsteğe Bağlıdır</h2>
+        <p>Bu onayı vermemeniz üyeliğinizi veya sipariş vermenizi hiçbir şekilde etkilemez. Sipariş ve hesap bilgilendirmeleri gibi hizmete ilişkin iletiler ticari elektronik ileti sayılmaz ve onaya bağlı olmaksızın gönderilir.</p>
+
+        <h2>Onayın Geri Alınması</h2>
+        <p>Onayınızı dilediğiniz zaman, hiçbir gerekçe göstermeden geri alabilirsiniz. Gönderilen iletilerde yer alan ret (iptal) bağlantısı üzerinden veya iletişim bilgilerimizden bize ulaşarak iletişim tercihlerinizi güncelleyebilirsiniz. Ret talebiniz en geç üç iş günü içinde yerine getirilir.</p>
+
+        <h2>Kişisel Verilerin Korunması</h2>
+        <p>İletişim bilgileriniz bu amaç doğrultusunda KVKK Aydınlatma Metni'nde belirtilen esaslara uygun olarak işlenir.</p>
+    </section>
+
+    <a th:href="@{/uye-ol}" href="/uye-ol" class="parola-link">&larr; Üye Ol sayfasına git</a>
+
+</main>
+
+<script th:src="@{/js/auth.js}" src="/js/auth.js"></script>
+</body>
+</html>

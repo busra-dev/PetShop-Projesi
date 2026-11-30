@@ -1,0 +1,296 @@
+/* PetShop - Üye Girişi / Üye Ol sayfaları
+   Konum: src/main/resources/static/css/auth.css */
+
+:root {
+    --siyah: #000;
+    --yazi: #111;
+    --gri-yazi: #6b6b70;
+    --gri-cizgi: #dcdcdc;
+    --zorunlu: #c8323c;
+    --facebook: #1f4eff;
+    --pet-turuncu: #f8991d;
+}
+
+* { box-sizing: border-box; }
+
+/* =====================================================================
+   TEK AYAR: sayfanın genel büyüklüğü (yazılar, kutular, butonlar, genişlik).
+   Büyütmek için sayıyı artır, küçültmek için azalt:
+   16px = en küçük (eski hali) | 20px = %125 | 22px = %140 | 24px = %150
+   ===================================================================== */
+html { font-size: 22px; }
+@media (max-width: 1100px) { html { font-size: 18px; } }
+@media (max-width: 480px)  { html { font-size: 16px; } }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #fff;
+    color: var(--yazi);
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.auth-sayfa {
+    max-width: 33rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4.5rem;
+}
+
+/* Logo (ana sayfaya dönüş) */
+.auth-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 2.25rem;
+    color: var(--yazi);
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+.auth-logo i { color: var(--pet-turuncu); }
+
+/* Üye Girişi | Üye Ol sekmeleri */
+.auth-sekmeler {
+    display: flex;
+    align-items: baseline;
+    gap: 3.5rem;
+    margin-bottom: 2.5rem;
+}
+.auth-sekmeler a {
+    color: var(--yazi);
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
+    text-decoration: none;
+}
+.auth-sekmeler a.aktif { font-weight: 800; }
+.auth-sekmeler a:not(.aktif):hover { text-decoration: underline; }
+
+/* Bildirim kutuları */
+.bildirim {
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-size: .92rem;
+    line-height: 1.45;
+}
+.bildirim[hidden] { display: none; }
+.bildirim.hata   { background: #fdecee; color: #a4202d; }
+.bildirim.basari { background: #e8f6ed; color: #1c6b3a; }
+.bildirim.bilgi  { background: #f2f2f4; color: #444; }
+
+/* Google / Facebook */
+.sosyal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+.sosyal .google,
+.sosyal .facebook {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    height: 3.375rem;
+    padding: 0 0.75rem;
+    border-radius: 1rem;
+    background: #fff;
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.sosyal .google   { border: 1px solid var(--siyah); color: var(--yazi); }
+.sosyal .facebook { border: 1px solid var(--facebook); color: var(--facebook); }
+.sosyal svg { width: 1.375rem; height: 1.375rem; flex: none; }
+.sosyal .facebook i { font-size: 1.15rem; }
+.sosyal .google:hover,
+.sosyal .facebook:hover { background: #fafafa; }
+
+/* "ya da" ayracı */
+.ayrac {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-bottom: 1.75rem;
+    color: #c2c2c2;
+    font-weight: 500;
+    letter-spacing: .15em;
+}
+.ayrac::before,
+.ayrac::after {
+    content: "";
+    flex: 1;
+    height: 3px;
+    background: #e6e6e6;
+}
+
+/* Alt çizgili form alanları */
+.alan {
+    position: relative;
+    margin-bottom: 1.75rem;
+}
+.alan label {
+    display: block;
+    color: var(--gri-yazi);
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+.alan label .zorunlu {
+    margin-right: 0.375rem;
+    color: var(--zorunlu);
+}
+.alan input {
+    width: 100%;
+    padding: 0.875rem 0 0.75rem;
+    border: 0;
+    border-bottom: 1px solid var(--gri-cizgi);
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    color: var(--yazi);
+    font: inherit;
+    font-size: 1.05rem;
+}
+.alan input:focus {
+    border-bottom-color: var(--siyah);
+    box-shadow: 0 1px 0 0 var(--siyah);
+}
+.alan input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 62.5rem #fff inset;
+    -webkit-text-fill-color: var(--yazi);
+}
+.alan.sifre input { padding-right: 2.5rem; }
+
+.goz {
+    position: absolute;
+    right: 0;
+    bottom: 0.625rem;
+    padding: 0.25rem;
+    border: 0;
+    background: none;
+    color: #cfcfcf;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+.goz:hover { color: #999; }
+
+/* Siyah ana buton */
+.btn-siyah {
+    display: block;
+    width: 100%;
+    height: 3.75rem;
+    margin-top: 2.5rem;
+    border: 0;
+    border-radius: 1.125rem;
+    background: var(--siyah);
+    color: #fff;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    cursor: pointer;
+    transition: background .15s;
+}
+.btn-siyah:hover { background: #222; }
+
+/* <a> etiketini siyah buton gibi göstermek için */
+.btn-link-gorunum {
+    display: block;
+    line-height: 3.75rem;
+    text-align: center;
+    text-decoration: none;
+}
+
+.parola-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: #333;
+    font-size: .98rem;
+    text-decoration: none;
+}
+.parola-link:hover { text-decoration: underline; }
+
+/* Onay kutuları (Üye Ol) */
+.onay {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.125rem;
+    color: var(--gri-yazi);
+    font-size: 1rem;
+    line-height: 1.5;
+    cursor: pointer;
+}
+.onay input {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 1.625rem;
+    height: 1.625rem;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.onay .kutu {
+    flex: 0 0 1.625rem;
+    display: grid;
+    place-items: center;
+    width: 1.625rem;
+    height: 1.625rem;
+    margin-top: 2px;
+    border-radius: 0.25rem;
+    background: #eceef6;
+    color: transparent;
+    font-size: .8rem;
+}
+.onay input:checked + .kutu { color: #222; }
+.onay input:focus-visible + .kutu { outline: 2px solid var(--siyah); outline-offset: 2px; }
+.onay a {
+    color: var(--siyah);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.auth-sayfa .kayit-form .btn-siyah { margin-top: 1.75rem; }
+
+/* Başlık + açıklama (Parolamı Unuttum, Şifre Sıfırla, yasal metinler) */
+.auth-baslik {
+    margin: 0 0 1.5rem;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+.auth-aciklama {
+    margin: 0 0 2rem;
+    color: var(--gri-yazi);
+    line-height: 1.6;
+}
+
+/* Yasal metin sayfaları: daha geniş okuma alanı */
+.auth-sayfa.yasal { max-width: 46rem; }
+.yasal h2 {
+    margin: 1.8rem 0 .5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+.yasal p,
+.yasal li {
+    color: #444;
+    font-size: .95rem;
+    line-height: 1.75;
+}
+.yasal ul { padding-left: 1.3rem; }
+
+@media (max-width: 480px) {
+    .auth-sayfa { padding: 1.5rem 1.25rem 3.5rem; }
+    .auth-sekmeler { gap: 2rem; margin-bottom: 2rem; }
+    .auth-sekmeler a { font-size: 1.6rem; }
+    .sosyal { grid-template-columns: 1fr; gap: 0.875rem; }
+}

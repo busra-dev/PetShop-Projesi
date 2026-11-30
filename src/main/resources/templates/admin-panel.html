@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PetShop - Yönetim Paneli</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1.15rem; /* Genel yazı boyutu büyütüldü */
+        }
+        .admin-navbar {
+            background-color: #131921;
+            color: white;
+            padding: 22px 40px;
+        }
+        .admin-navbar h3 {
+            font-size: 1.75rem;
+        }
+        .stat-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            padding: 28px !important;
+        }
+        .stat-title {
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+        .stat-number {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            margin-top: 8px;
+        }
+        .panel-box {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            margin-bottom: 40px;
+        }
+        .panel-box h4 {
+            font-size: 1.55rem;
+            margin-bottom: 24px !important;
+        }
+        .form-label {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        .form-control, .form-select {
+            font-size: 1.1rem;
+            padding: 12px 16px;
+            border-radius: 10px;
+        }
+        .btn-lg-custom {
+            font-size: 1.1rem;
+            padding: 12px 22px;
+            border-radius: 10px;
+        }
+        .table th {
+            font-size: 1.1rem;
+            padding: 16px;
+        }
+        .table td {
+            font-size: 1.1rem;
+            padding: 18px 16px;
+        }
+        .urun-thumb {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            background: #fff;
+            padding: 4px;
+        }
+        .badge-lg {
+            font-size: 1rem;
+            padding: 8px 14px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="admin-navbar d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3">
+        <i class="fa-solid fa-paw fs-1 text-warning"></i>
+        <h3 class="m-0 fw-bold">PetShop Yönetim Paneli</h3>
+    </div>
+    <div class="d-flex gap-3">
+        <a th:href="@{/}" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-store me-2"></i> Mağazaya Dön</a>
+        <form th:action="@{/logout}" method="post" class="m-0">
+            <button type="submit" class="btn btn-danger btn-lg"><i class="fa-solid fa-right-from-bracket me-2"></i> Çıkış</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container-fluid px-5 py-5">
+
+    <!-- Bildirim Mesajı -->
+    <div th:if="${param.basarili}" class="alert alert-success alert-dismissible fade show fs-5 p-3 mb-4" role="alert">
+        <i class="fa-solid fa-circle-check me-2"></i> İşlem başarıyla gerçekleştirildi!
+        <button type="button" class="btn-close mt-1" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Üst İstatistik Kartları -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card stat-card border-start border-primary border-5">
+                <div class="text-muted fw-bold stat-title">TOPLAM ÜRÜN</div>
+                <div class="fw-bold stat-number text-dark" th:text="${#lists.size(urunler)}">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card border-start border-success border-5">
+                <div class="text-muted fw-bold stat-title">TOPLAM SİPARİŞ</div>
+                <div class="fw-bold stat-number text-dark" th:text="${#lists.size(siparisler)}">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card border-start border-warning border-5">
+                <div class="text-muted fw-bold stat-title">KAYITLI KULLANICI</div>
+                <div class="fw-bold stat-number text-dark" th:text="${toplamKullanici}">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card border-start border-info border-5">
+                <div class="text-muted fw-bold stat-title">AKTİF KATEGORİ</div>
+                <div class="fw-bold stat-number text-dark" th:text="${#lists.size(kategoriler)}">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yeni Ürün Ekleme Formu -->
+    <div class="panel-box">
+        <h4 class="fw-bold"><i class="fa-solid fa-plus-circle text-warning me-2"></i>Yeni Ürün Ekle</h4>
+        <form th:action="@{/admin/urun-ekle}" th:object="${yeniUrun}" method="post" class="row g-4">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Ürün Adı</label>
+                <input type="text" th:field="*{urunAdi}" class="form-control" placeholder="Örn: Pro Plan Kedi Maması" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold">Kategori</label>
+                <select name="kategoriId" class="form-select" required>
+                    <option th:each="kat : ${kategoriler}" th:value="${kat.id}" th:text="${kat.kategoriAdi}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold">Fiyat (TL)</label>
+                <input type="number" step="0.01" th:field="*{fiyat}" class="form-control" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold">Stok Adedi</label>
+                <input type="number" th:field="*{stokMiktari}" class="form-control" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold">Görsel URL</label>
+                <input type="text" th:field="*{resimUrl}" class="form-control" placeholder="https://...">
+            </div>
+            <div class="col-md-9">
+                <label class="form-label fw-semibold">Açıklama</label>
+                <input type="text" th:field="*{aciklama}" class="form-control" placeholder="Ürün açıklaması ve yapay zeka eşleşme anahtar kelimeleri...">
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-warning w-100 fw-bold btn-lg-custom">
+                    <i class="fa-solid fa-save me-2"></i> Ürünü Kaydet
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Mevcut Ürünler Listesi -->
+    <div class="panel-box">
+        <h4 class="fw-bold"><i class="fa-solid fa-boxes-stacked text-primary me-2"></i>Ürün ve Stok Yönetimi</h4>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Görsel</th>
+                        <th>Ürün Adı</th>
+                        <th>Kategori</th>
+                        <th>Fiyat (TL) & Stok</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="urun : ${urunler}">
+                        <td class="fw-bold" th:text="${urun.id}">1</td>
+                        <td><img th:src="${urun.resimUrl}" class="urun-thumb" alt="urun"></td>
+                        <td class="fw-semibold" th:text="${urun.urunAdi}">Ürün Adı</td>
+                        <td><span class="badge bg-secondary badge-lg" th:text="${urun.kategori != null ? urun.kategori.kategoriAdi : '-'}">Kategori</span></td>
+                        <td>
+                            <form th:action="@{/admin/urun-guncelle/{id}(id=${urun.id})}" method="post" class="d-flex gap-3 align-items-center">
+                                <input type="number" step="0.01" name="fiyat" th:value="${urun.fiyat}" class="form-control" style="width: 135px;">
+                                <input type="number" name="stokMiktari" th:value="${urun.stokMiktari}" class="form-control" style="width: 110px;">
+                                <button type="submit" class="btn btn-success btn-lg-custom" title="Güncelle"><i class="fa-solid fa-check"></i></button>
+                            </form>
+                        </td>
+                        <td>
+                            <form th:action="@{/admin/urun-sil/{id}(id=${urun.id})}" method="post" onsubmit="return confirm('Bu ürünü silmek istediğinize emin misiniz?');">
+                                <button type="submit" class="btn btn-outline-danger btn-lg-custom"><i class="fa-solid fa-trash me-1"></i> Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Sipariş Yönetimi -->
+    <div class="panel-box">
+        <h4 class="fw-bold"><i class="fa-solid fa-truck-fast text-success me-2"></i>Gelen Siparişler</h4>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Sipariş No</th>
+                        <th>Müşteri</th>
+                        <th>Toplam Tutar</th>
+                        <th>Durum Güncelle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="siparis : ${siparisler}">
+                        <td class="fw-bold" th:text="'#' + ${siparis.id}">#1</td>
+                        <td th:text="${siparis.kullanici != null ? siparis.kullanici.eposta : 'Misafir'}">musteri@mail.com</td>
+                        <td class="fw-bold text-danger fs-5" th:text="${siparis.toplamTutar} + ' TL'">0 TL</td>
+                        <td>
+                            <form th:action="@{/admin/siparis-durum/{id}(id=${siparis.id})}" method="post" class="d-flex gap-3 align-items-center" style="max-width: 420px;">
+                                <select name="siparisDurumu" class="form-select">
+                                    <option value="HAZIRLANIYOR" th:selected="${siparis.siparisDurumu == 'HAZIRLANIYOR'}">Hazırlanıyor</option>
+                                    <option value="KARGOLANDI" th:selected="${siparis.siparisDurumu == 'KARGOLANDI'}">Kargolandı</option>
+                                    <option value="TESLIM_EDILDI" th:selected="${siparis.siparisDurumu == 'TESLIM_EDILDI'}">Teslim Edildi</option>
+                                    <option value="IPTAL_EDILDI" th:selected="${siparis.siparisDurumu == 'IPTAL_EDILDI'}">İptal Edildi</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary btn-lg-custom">Kaydet</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

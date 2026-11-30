@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Şifre Sıfırla | PetShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/auth.css}" href="/css/auth.css">
+</head>
+<body>
+<main class="auth-sayfa">
+
+    <a th:href="@{/}" href="/" class="auth-logo"><i class="fa-solid fa-paw"></i> PetShop</a>
+
+    <h1 class="auth-baslik">Yeni Şifre Belirle</h1>
+
+    <div th:if="${hata}" th:text="${hata}" class="bildirim hata">Hata mesajı</div>
+
+    <!-- Bağlantı geçersiz / süresi dolmuş / kullanılmış -->
+    <div th:if="${gecersiz}">
+        <p class="auth-aciklama">Bu şifre sıfırlama bağlantısı geçersiz ya da süresi dolmuş. Lütfen yeni bir bağlantı isteyin.</p>
+        <a th:href="@{/parolami-unuttum}" href="/parolami-unuttum" class="btn-siyah btn-link-gorunum">Yeni Bağlantı İste</a>
+    </div>
+
+    <!-- Geçerli token: yeni şifre formu -->
+    <form th:unless="${gecersiz}" th:action="@{/sifre-sifirla}" action="/sifre-sifirla" method="post">
+        <input type="hidden" name="token" th:value="${token}">
+
+        <div class="alan sifre">
+            <label for="sifre"><span class="zorunlu">*</span>Yeni Şifre</label>
+            <input type="password" id="sifre" name="sifre" required minlength="6" autofocus autocomplete="new-password">
+            <button type="button" class="goz" data-goz aria-label="Şifreyi göster"><i class="fa-regular fa-eye"></i></button>
+        </div>
+
+        <div class="alan sifre">
+            <label for="sifreTekrar"><span class="zorunlu">*</span>Yeni Şifre (Tekrar)</label>
+            <input type="password" id="sifreTekrar" name="sifreTekrar" required minlength="6" autocomplete="new-password">
+            <button type="button" class="goz" data-goz aria-label="Şifreyi göster"><i class="fa-regular fa-eye"></i></button>
+        </div>
+
+        <button type="submit" class="btn-siyah">Şifreyi Güncelle</button>
+    </form>
+
+    <a th:href="@{/login}" href="/login" class="parola-link">&larr; Üye girişine dön</a>
+
+</main>
+
+<script th:src="@{/js/auth.js}" src="/js/auth.js"></script>
+</body>
+</html>

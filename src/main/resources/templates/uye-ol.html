@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üye Ol | PetShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/auth.css}" href="/css/auth.css">
+</head>
+<body>
+
+<main class="auth-sayfa">
+
+    <a th:href="@{/}" href="/" class="auth-logo"><i class="fa-solid fa-paw"></i> PetShop</a>
+
+    <nav class="auth-sekmeler">
+        <a th:href="@{/login}" href="/login">Üye Girişi</a>
+        <a th:href="@{/uye-ol}" href="/uye-ol" class="aktif">Üye Ol</a>
+    </nav>
+
+    <!-- KullaniciController: "hata" modele eklenir -->
+    <div th:if="${hata}" th:text="${hata}" class="bildirim hata">Hata mesajı</div>
+
+    <!-- th:action CSRF token'ını otomatik ekler -->
+    <form th:action="@{/uye-ol}" th:object="${kullanici}" action="/uye-ol" method="post" class="kayit-form">
+
+        <div class="alan">
+            <label for="ad"><span class="zorunlu">*</span>Ad</label>
+            <input type="text" id="ad" th:field="*{ad}" required maxlength="100" autocomplete="given-name">
+        </div>
+
+        <div class="alan">
+            <label for="soyad"><span class="zorunlu">*</span>Soyad</label>
+            <input type="text" id="soyad" th:field="*{soyad}" required maxlength="100" autocomplete="family-name">
+        </div>
+
+        <div class="alan">
+            <label for="eposta"><span class="zorunlu">*</span>Email</label>
+            <input type="email" id="eposta" th:field="*{eposta}" required maxlength="255" autocomplete="email">
+        </div>
+
+        <div class="alan sifre">
+            <label for="sifre"><span class="zorunlu">*</span>Şifre</label>
+            <input type="password" id="sifre" th:field="*{sifre}" required minlength="6" autocomplete="new-password">
+            <button type="button" class="goz" data-goz aria-label="Şifreyi göster"><i class="fa-regular fa-eye"></i></button>
+        </div>
+
+        <!-- Ticari ileti onayı: isteğe bağlı, varsayılan KAPALI (açık rıza önceden işaretlenmemeli) -->
+        <label class="onay">
+            <input type="checkbox" name="ticariIletiOnayi" value="true" th:checked="${param.ticariIletiOnayi != null}">
+            <span class="kutu"><i class="fa-solid fa-check"></i></span>
+            <span>Kampanyalardan haberdar olmak için
+                <a th:href="@{/ticari-ileti-onayi}" href="/ticari-ileti-onayi" target="_blank" rel="noopener">Ticari Elektronik İleti Onayı</a>
+                metnini okudum, onaylıyorum. Tarafınızdan gönderilecek ticari elektronik iletileri almak istiyorum.</span>
+        </label>
+
+        <!-- Üyelik sözleşmesi + KVKK: zorunlu (sunucu tarafında da kontrol edilir) -->
+        <label class="onay">
+            <input type="checkbox" name="sozlesmeOnayi" value="true" required th:checked="${param.sozlesmeOnayi != null}">
+            <span class="kutu"><i class="fa-solid fa-check"></i></span>
+            <span>
+                <a th:href="@{/uyelik-sozlesmesi}" href="/uyelik-sozlesmesi" target="_blank" rel="noopener">Üyelik sözleşmesini</a> ve
+                <a th:href="@{/kvkk}" href="/kvkk" target="_blank" rel="noopener">KVKK Aydınlatma Metnini</a>
+                okudum, kabul ediyorum.</span>
+        </label>
+
+        <button type="submit" class="btn-siyah">Hesap Oluştur</button>
+    </form>
+
+</main>
+
+<script th:src="@{/js/auth.js}" src="/js/auth.js"></script>
+</body>
+</html>

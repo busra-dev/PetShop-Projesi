@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+target/
+.codex-pptx-build/
+output/
+*.sql
+__pycache__/
+*.py[cod]

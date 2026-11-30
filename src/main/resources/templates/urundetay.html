@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${urun.urunAdi} + ' | PetShop'">Ürün | PetShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Ana sayfadaki stil bloğu -->
+    <style th:replace="~{index :: stil}"></style>
+
+    <style>
+        .detay-wrapper {
+            padding: 45px 70px;
+        }
+        .detay-breadcrumb {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+        }
+        /* Sol Fotoğraf Alanı: Ekranı dolduran, büyük ve orantılı kutu */
+        .detay-resim-kutusu {
+            width: 100%;
+            height: 640px !important;
+            padding: 45px !important;
+            border: 2px solid #e2e8f0 !important;
+            border-radius: 22px !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+        }
+        .detay-resim-kutusu img {
+            width: 85%;
+            height: 85%;
+            object-fit: contain;
+        }
+        /* Sağ Ürün Bilgileri: Büyük ve Okunaklı Ölçek */
+        .detay-kategori {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .detay-baslik {
+            font-size: 3rem !important;
+            font-weight: 800 !important;
+            line-height: 1.25 !important;
+            margin-bottom: 22px !important;
+        }
+        .detay-yildiz {
+            font-size: 2rem;
+            margin-bottom: 24px;
+        }
+        .detay-fiyat {
+            font-size: 3.8rem !important;
+            font-weight: 800 !important;
+            margin-bottom: 24px !important;
+        }
+        .detay-stok-rozet {
+            font-size: 1.45rem !important;
+            padding: 14px 26px !important;
+            border-radius: 12px !important;
+        }
+        .detay-aciklama {
+            font-size: 1.65rem !important;
+            line-height: 1.75 !important;
+            color: #1e293b;
+            margin-bottom: 40px !important;
+        }
+        /* Adet ve Sepete Ekle Butonu: Büyük ve Tok */
+        .detay-adet-input {
+            width: 140px !important;
+            height: 84px !important;
+            font-size: 2rem !important;
+            font-weight: 800 !important;
+            border: 2px solid #cbd5e1 !important;
+            border-radius: 16px !important;
+        }
+        .detay-sepet-btn {
+            height: 84px !important;
+            max-width: 480px !important;
+            font-size: 1.85rem !important;
+            font-weight: 800 !important;
+            border-radius: 16px !important;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<!-- Ana sayfadaki başlık -->
+<div th:replace="~{index :: ust}"></div>
+
+<!-- Sepete ekleme / sipariş sonrası bilgi ve hata mesajları -->
+<div class="container-fluid px-5 mt-4" th:if="${mesaj != null or hata != null}">
+    <div class="alert alert-success fs-4 p-4 mb-0" th:if="${mesaj != null}" th:text="${mesaj}"></div>
+    <div class="alert alert-danger fs-4 p-4 mb-0" th:if="${hata != null}" th:text="${hata}"></div>
+</div>
+
+<!-- Tam Ekran Ferah Orta Bölüm -->
+<div class="container-fluid detay-wrapper flex-grow-1 d-flex flex-column justify-content-center">
+
+    <nav class="detay-breadcrumb">
+        <a th:href="@{/}" class="text-decoration-none">Ana Sayfa</a>
+        <span class="text-muted mx-3">/</span>
+        <a th:href="@{/urunler}" class="text-decoration-none">Ürünler</a>
+        <span class="text-muted mx-3">/</span>
+        <span class="text-muted" th:text="${urun.urunAdi}">Ürün</span>
+    </nav>
+
+    <div class="row g-5 align-items-center">
+        <!-- Sol Sütun (%50): Büyük Ürün Fotoğrafı -->
+        <div class="col-lg-6">
+            <div class="detay-resim-kutusu">
+                <img th:src="${urun.resimUrl != null and !#strings.isEmpty(urun.resimUrl)} ? ${urun.resimUrl} : @{/images/urunler/urun-yok.svg}"
+                     src="/images/urunler/urun-yok.svg" th:alt="${urun.urunAdi}" alt="Ürün Resmi"
+                     onerror="this.onerror=null;this.src='/images/urunler/urun-yok.svg'">
+            </div>
+        </div>
+
+        <!-- Sağ Sütun (%50): Büyük Ürün Bilgileri ve Buton -->
+        <div class="col-lg-6 ps-lg-5">
+            <div class="text-muted mb-2 detay-kategori" th:if="${urun.kategori != null}" th:text="${urun.kategori.kategoriAdi}">Kategori</div>
+
+            <h1 class="urun-isim detay-baslik" th:text="${urun.urunAdi}">Ürün Adı</h1>
+
+            <div class="text-warning detay-yildiz">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+
+            <div class="fiyat detay-fiyat" th:text="${#numbers.formatDecimal(urun.fiyat, 1, 'POINT', 2, 'COMMA')} + ' TL'">0 TL</div>
+
+            <div class="mb-4">
+                <span class="badge bg-success detay-stok-rozet" th:if="${urun.stokMiktari > 5}">Stokta var</span>
+                <span class="badge bg-warning text-dark detay-stok-rozet" th:if="${urun.stokMiktari > 0 and urun.stokMiktari <= 5}"
+                      th:text="'Son ' + ${urun.stokMiktari} + ' ürün'">Son ürünler</span>
+                <span class="badge bg-danger detay-stok-rozet" th:if="${urun.stokMiktari <= 0}">Tükendi</span>
+            </div>
+
+            <p class="detay-aciklama" th:if="${urun.aciklama != null and !#strings.isEmpty(urun.aciklama)}" th:text="${urun.aciklama}">Açıklama</p>
+
+            <form th:action="@{/sepete-ekle}" action="/sepete-ekle" method="post">
+                <input type="hidden" name="urunId" th:value="${urun.id}">
+                <input type="hidden" name="donus" th:value="'/urun/' + ${urun.id}">
+
+                <div class="d-flex gap-4 align-items-stretch">
+                    <input type="number" name="miktar" value="1" min="1" th:max="${urun.stokMiktari}"
+                           class="form-control text-center detay-adet-input" aria-label="Adet"
+                           th:disabled="${urun.stokMiktari <= 0}">
+                    <button type="submit" class="btn btn-sepete-ekle flex-grow-1 detay-sepet-btn" th:disabled="${urun.stokMiktari <= 0}">
+                        <i class="fa-solid fa-cart-plus me-3"></i>
+                        <span th:text="${urun.stokMiktari > 0} ? 'SEPETE EKLE' : 'TÜKENDİ'">SEPETE EKLE</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Ana sayfadaki alt bilgi -->
+<footer th:replace="~{index :: alt}"></footer>
+
+<!-- Yapay zeka danışman butonu + sohbet paneli -->
+<th:block th:replace="~{ai-sohbet :: sohbet}"></th:block>
+
+</body>
+</html>

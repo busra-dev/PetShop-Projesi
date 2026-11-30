@@ -1,0 +1,17 @@
+.git
+.idea
+.settings
+.project
+.classpath
+target
+output
+.codex-pptx-build
+.env
+.env.*
+!.env.example
+.venv
+venv
+__pycache__
+*.py[cod]
+*.pptx
+*.pdf

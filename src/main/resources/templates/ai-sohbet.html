@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Yapay zeka danışman: sağ alttaki robot butonu + açılan sohbet paneli.
+  Her sayfada şu satırla eklenir:  <th:block th:replace="~{ai-sohbet :: sohbet}"></th:block>
+  Buton stili (.ai-chat-btn) ana sayfadaki stil bloğundan gelir.
+-->
+<th:block th:fragment="sohbet">
+
+    <style>
+        .ai-panel {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            width: min(380px, calc(100vw - 24px));
+            height: min(520px, calc(100vh - 140px));
+            overflow: hidden;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .28);
+            font-size: 15px;
+        }
+        .ai-panel[hidden] { display: none; }
+
+        .ai-baslik {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: var(--pet-lacivert, #232f3e);
+            color: #fff;
+            font-weight: 700;
+        }
+        .ai-baslik i { color: var(--pet-turuncu, #f8991d); margin-right: 8px; }
+        .ai-kapat {
+            border: 0;
+            background: none;
+            color: #fff;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .ai-mesajlar {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            gap: 10px;
+            padding: 16px;
+            overflow-y: auto;
+            background: #f4f5f7;
+        }
+        .ai-balon {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            line-height: 1.45;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .ai-bot {
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            background: #fff;
+            color: #222;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+        }
+        .ai-kullanici {
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            background: var(--pet-lacivert, #232f3e);
+            color: #fff;
+        }
+        .ai-yaziyor { color: #888; font-style: italic; }
+
+        .ai-urun {
+            display: flex;
+            flex-direction: column;
+            align-self: flex-start;
+            max-width: 85%;
+            gap: 2px;
+            padding: 10px 14px;
+            border: 2px solid var(--pet-turuncu, #f8991d);
+            border-radius: 12px;
+            background: #fff;
+            color: #222;
+            text-decoration: none;
+        }
+        .ai-urun:hover { background: #fff8ec; }
+        .ai-urun span { color: #B12704; font-weight: 800; }
+
+        .ai-form {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            border-top: 1px solid #e3e3e3;
+            background: #fff;
+        }
+        .ai-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 14px;
+            border: 1px solid #d5d5d5;
+            border-radius: 22px;
+            outline: none;
+            font: inherit;
+        }
+        .ai-form input:focus { border-color: var(--pet-lacivert, #232f3e); }
+        .ai-form button {
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--pet-turuncu, #f8991d);
+            color: #fff;
+            cursor: pointer;
+        }
+        .ai-form button:disabled { opacity: .5; cursor: default; }
+    </style>
+
+    <button type="button" class="ai-chat-btn" id="aiSohbetAc" title="Yapay Zeka Danışmanı" aria-label="Yapay zeka danışmanını aç">
+        <i class="fa-solid fa-robot"></i>
+    </button>
+
+    <section class="ai-panel" id="aiPanel" role="dialog" aria-label="PetShop Danışman" hidden>
+        <div class="ai-baslik">
+            <span><i class="fa-solid fa-robot"></i>PetShop Danışman</span>
+            <button type="button" class="ai-kapat" id="aiKapat" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="ai-mesajlar" id="aiMesajlar" aria-live="polite"></div>
+        <form class="ai-form" id="aiForm" autocomplete="off">
+            <input type="text" id="aiGirdi" maxlength="1000" placeholder="Sorunuzu yazın..." aria-label="Mesajınız">
+            <button type="submit" id="aiGonder" aria-label="Gönder"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </section>
+
+    <script th:inline="none">
+    (function () {
+        var buton = document.getElementById('aiSohbetAc');
+        var panel = document.getElementById('aiPanel');
+        var kapat = document.getElementById('aiKapat');
+        var liste = document.getElementById('aiMesajlar');
+        var form = document.getElementById('aiForm');
+        var girdi = document.getElementById('aiGirdi');
+        var gonder = document.getElementById('aiGonder');
+        if (!buton || !panel) { return; }
+
+        var karsilandi = false;
+        var bekliyor = false;
+
+        // Paneli robot butonunun hemen üstüne yerleştir (buton boyutu ne olursa olsun)
+        function konumla() {
+            var r = buton.getBoundingClientRect();
+            panel.style.right = Math.max(12, window.innerWidth - r.right) + 'px';
+            panel.style.bottom = (window.innerHeight - r.top + 12) + 'px';
+        }
+
+        function ac() {
+            konumla();
+            panel.hidden = false;
+            if (!karsilandi) {
+                balon('bot', 'Merhaba! Ben PetShop danışmanıyım. Kedi, köpek ya da kuşunuz için doğru ürünü bulmanıza yardımcı olabilirim. Ne arıyorsunuz?');
+                karsilandi = true;
+            }
+            girdi.focus();
+        }
+
+        function kapa() {
+            panel.hidden = true;
+            buton.focus();
+        }
+
+        buton.addEventListener('click', function () { if (panel.hidden) { ac(); } else { kapa(); } });
+        kapat.addEventListener('click', kapa);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { kapa(); } });
+        window.addEventListener('resize', function () { if (!panel.hidden) { konumla(); } });
+
+        // Metinler textContent ile eklenir: gelen yanıtta HTML olsa bile çalıştırılmaz
+        function balon(kim, metin) {
+            var d = document.createElement('div');
+            d.className = 'ai-balon ai-' + kim;
+            d.textContent = metin;
+            liste.appendChild(d);
+            liste.scrollTop = liste.scrollHeight;
+            return d;
+        }
+
+        function urunKarti(urun) {
+            var a = document.createElement('a');
+            a.className = 'ai-urun';
+            a.href = '/urun/' + encodeURIComponent(urun.id);
+            var ad = document.createElement('strong');
+            ad.textContent = urun.urunAdi;
+            var fiyat = document.createElement('span');
+            fiyat.textContent = Number(urun.fiyat).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+            a.appendChild(ad);
+            a.appendChild(fiyat);
+            liste.appendChild(a);
+            liste.scrollTop = liste.scrollHeight;
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var mesaj = girdi.value.trim();
+            if (!mesaj || bekliyor) { return; }
+
+            balon('kullanici', mesaj);
+            girdi.value = '';
+            bekliyor = true;
+            gonder.disabled = true;
+            var yaziyor = balon('bot', 'Yazıyor…');
+            yaziyor.classList.add('ai-yaziyor');
+
+            // Bu uç CSRF dışında tutuldu (GuvenlikAyar): /api/danisman/sor
+            fetch('/api/danisman/sor', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mesaj: mesaj })
+            })
+            .then(function (r) {
+                return r.json().catch(function () { return {}; }).then(function (veri) {
+                    return { tamam: r.ok, veri: veri };
+                });
+            })
+            .then(function (s) {
+                yaziyor.remove();
+                balon('bot', s.veri.cevap || 'Şu anda yanıt veremiyorum, lütfen daha sonra tekrar deneyin.');
+                if (s.tamam && s.veri.onerilenUrun) { urunKarti(s.veri.onerilenUrun); }
+            })
+            .catch(function () {
+                yaziyor.remove();
+                balon('bot', 'Bağlantı hatası. Lütfen daha sonra tekrar deneyin.');
+            })
+            .then(function () {
+                bekliyor = false;
+                gonder.disabled = false;
+                girdi.focus();
+            });
+        });
+    })();
+    </script>
+
+</th:block>
+
+</body>
+</html>

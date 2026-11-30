@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetShop E-Ticaret</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style th:fragment="stil">
+        :root {
+            --pet-lacivert: #232f3e;
+            --pet-turuncu: #f8991d;
+            --pet-arkaplan: #f8f9fa;
+        }
+        
+        body {
+            background-color: var(--pet-arkaplan);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* DEVASA Üst Header */
+        .header-ust {
+            background-color: #ffffff;
+            padding: 25px 0;
+            border-bottom: 3px solid #e7e7e7;
+        }
+        
+        .logo-text {
+            color: #111;
+            font-weight: 900;
+            font-size: 3.5rem;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        /* Devasa Kategoriler */
+        .kategori-linkleri a {
+            color: var(--pet-lacivert);
+            text-decoration: none;
+            padding: 15px 35px;
+            font-size: 2.6rem;
+            font-weight: 900;
+            border-radius: 12px;
+            transition: all 0.3s;
+            white-space: nowrap;
+            letter-spacing: 2px;
+        }
+        .kategori-linkleri a i { font-size: 2.8rem; }
+        .kategori-linkleri a:hover {
+            background-color: var(--pet-turuncu);
+            color: white;
+        }
+
+        /* Arama Çubuğu */
+        .arama-kutu {
+            border: 4px solid var(--pet-turuncu);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 75px;
+            max-width: 600px;
+        }
+        
+        .arama-kutu input {
+            border: none;
+            box-shadow: none !important;
+            font-size: 1.6rem;
+            padding: 15px 25px;
+        }
+        
+        .arama-kutu button {
+            background-color: var(--pet-turuncu);
+            color: white;
+            border: none;
+            width: 90px;
+            font-size: 2rem;
+        }
+
+        /* KOCAMAN İkonlar */
+        .header-link {
+            color: #333;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 1.4rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .header-link i { font-size: 2.8rem; margin-bottom: 5px; }
+        .header-link:hover { color: var(--pet-turuncu); }
+
+        /* Yan Yana Banner Fotoğrafları */
+        .banner-kutu {
+            height: 750px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* DEV Ürün Kartları */
+        .icerik-baslik {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #111;
+            border-bottom: 3px solid #ddd;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .urun-linki { text-decoration: none; color: inherit; }
+        .urun-karti {
+            background: #fff;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            transition: transform 0.2s;
+        }
+        .urun-karti:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+        
+        .urun-resim-kutu { padding: 40px; text-align: center; border-bottom: 2px solid #eee; }
+        .urun-resim-kutu img { height: 350px; object-fit: contain; width: 100%; }
+        
+        .urun-isim { font-size: 1.8rem; color: #007185; margin-bottom: 20px; font-weight: 800; line-height: 1.4; }
+        .fiyat { font-size: 3rem; font-weight: 900; color: #B12704; }
+        
+        .btn-sepete-ekle {
+            background-color: #ffd814;
+            border: 3px solid #fcd200;
+            color: #0f1111;
+            border-radius: 10px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            padding: 20px;
+        }
+        .btn-sepete-ekle:hover { background-color: #f7ca00; }
+
+        .ai-chat-btn {
+            position: fixed; bottom: 50px; right: 50px; width: 100px; height: 100px;
+            border-radius: 50%; background-color: var(--pet-lacivert); color: white; font-size: 45px;
+            border: 5px solid var(--pet-turuncu); box-shadow: 0 8px 25px rgba(0,0,0,0.4); z-index: 1000; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: 0.2s;
+        }
+        .ai-chat-btn:hover { transform: scale(1.1); }
+
+        /* ===== Kategori açılır menüsü (Kedi ∨ → alt kategoriler) ===== */
+        .menu-oge { position: relative; }
+        .kategori-linkleri .menu-oge > a { display: block; }
+        .kategori-linkleri .menu-oge > a span { text-transform: uppercase; }
+        .kategori-linkleri a i.menu-ok { font-size: 1.3rem; margin-left: 10px; vertical-align: middle; }
+        .menu-alt {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 24rem;
+            padding: 8px 0;
+            background: #fff;
+            border: 1px solid #e7e7e7;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+            z-index: 1100;
+        }
+        .menu-oge:hover > .menu-alt,
+        .menu-oge:focus-within > .menu-alt { display: block; }
+        .kategori-linkleri .menu-alt a {
+            display: block;
+            padding: 14px 28px;
+            border-radius: 0;
+            font-size: 1.4rem;
+            font-weight: 500;
+            letter-spacing: 0;
+            color: #222;
+        }
+        .kategori-linkleri .menu-alt a:hover { background-color: #f4f5f7; color: var(--pet-turuncu); }
+
+        /* ===== Ana sayfa vitrini: her kategori için yana kaydırmalı satır ===== */
+        .vitrin-bolum { margin-bottom: 3.5rem; }
+        .vitrin-baslik {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+        }
+        .vitrin-baslik h4 { margin: 0; font-size: 2.2rem; font-weight: 900; color: var(--pet-lacivert); }
+        .vitrin-tumu { font-size: 1.3rem; font-weight: 800; color: #007185; text-decoration: none; white-space: nowrap; }
+        .vitrin-tumu:hover { color: var(--pet-turuncu); }
+
+        .vitrin-kaydirma { position: relative; }
+        .vitrin-seritler {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 16px 6px 36px;          /* üst/alt boşluk: kart yükselince ve gölgesi kesilmesin */
+            scroll-snap-type: x mandatory;
+            scroll-padding: 0 6px;           /* ilk kart sola yapışmasın, kaydırma başlangıcı 0 kalsın */
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+        .vitrin-kart { flex: 0 0 85%; min-width: 0; scroll-snap-align: start; }
+        @media (min-width: 768px)  { .vitrin-kart { flex-basis: calc((100% - 2rem) / 2); } }
+        @media (min-width: 1200px) { .vitrin-kart { flex-basis: calc((100% - 4rem) / 3); } }
+
+        .vitrin-ok {
+            position: absolute;
+            top: 45%;
+            transform: translateY(-50%);
+            z-index: 5;
+            width: 64px;
+            height: 64px;
+            border: 3px solid var(--pet-turuncu);
+            border-radius: 50%;
+            background: #fff;
+            color: var(--pet-lacivert);
+            font-size: 1.6rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+        }
+        .vitrin-ok:hover { background-color: var(--pet-turuncu); color: #fff; }
+        .vitrin-ok:disabled { opacity: 0; pointer-events: none; }   /* kaydıracak yer yoksa gizle */
+        .vitrin-geri { left: -20px; }
+        .vitrin-ileri { right: -20px; }
+
+        /* ===== Kategori bannerları (2 sütun; tek kalan son banner tam genişlik) ===== */
+        .banner-izgara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+        .banner-oge { display: block; }
+        .banner-izgara > .banner-oge:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        .banner-izgara > .banner-oge:last-child:nth-child(odd) .banner-kutu { height: 760px; }
+        @media (max-width: 780px) {
+            .banner-izgara { grid-template-columns: 1fr; }
+            .banner-izgara > .banner-oge:last-child:nth-child(odd) .banner-kutu { height: 650px; }
+        }
+    </style>
+</head>
+<body>
+
+	<div class="header-ust w-100" th:fragment="ust">
+	    <div class="container-fluid px-4 px-xxl-5 d-flex justify-content-between align-items-center gap-4">
+
+	        <a href="/" class="logo-text">
+	            <i class="fa-solid fa-paw" style="color: var(--pet-turuncu);"></i> PetShop
+	        </a>
+
+	        <div class="kategori-linkleri d-none d-xl-flex gap-3">
+	            <!-- Ana kategoriler ve en fazla 3 alt kategori veritabanından gelir (KategoriMenuService) -->
+	            <div class="menu-oge" th:each="kat : ${menuKategorileri}">
+	                <a th:href="@{/urunler(kategoriId=${kat.id})}">
+	                    <i th:class="'fa-solid ' + ${kat.ikon} + ' me-3'"></i><span th:text="${kat.ad}">KEDİ</span>
+	                    <i th:if="${!#lists.isEmpty(kat.altOgeler)}" class="fa-solid fa-chevron-down menu-ok"></i>
+	                </a>
+	                <div class="menu-alt" th:if="${!#lists.isEmpty(kat.altOgeler)}">
+	                    <a th:each="alt : ${kat.altOgeler}" th:href="@{/urunler(kategoriId=${alt.id})}" th:text="${alt.ad}">Alt Kategori</a>
+	                </div>
+	            </div>
+	        </div>
+
+	        <form th:action="@{/urunler}" action="/urunler" method="get" class="input-group arama-kutu d-none d-lg-flex flex-grow-1"
+	              onsubmit="if (!this.q.value.trim()) { this.q.focus(); return false; }">
+	            <input type="text" name="q" th:value="${q}" class="form-control" placeholder="Ürün veya kategori arayın..." maxlength="100">
+	            <button class="btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+	        </form>
+
+	        <!-- Sağ taraf: Giriş/Çıkış + Sepet tek grup olarak -->
+	        <div class="d-flex align-items-center gap-3">
+				<a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}" class="header-link text-warning fw-bold">
+				        <i class="fa-solid fa-gauge-high"></i>
+				        <span>Yönetim Paneli</span>
+				    </a>
+	            <a th:unless="${girisYapildi}" th:href="@{/login}" class="header-link">
+	                <i class="fa-regular fa-user"></i>
+	                <span>Giriş Yap</span>
+	            </a>
+	            <form th:if="${girisYapildi}" th:action="@{/logout}" method="post" class="m-0">
+	                <button type="submit" class="header-link btn btn-link p-0 border-0">
+	                    <i class="fa-solid fa-right-from-bracket"></i>
+	                    <span>Çıkış Yap</span>
+	                </button>
+	            </form>
+
+	            <a href="/sepet" class="header-link position-relative">
+	                <i class="fa-solid fa-cart-shopping"></i>
+	                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+	                      style="font-size: 1.2rem; padding: 10px 15px;"
+	                      th:text="${sepetAdet}">0</span>
+	                <span>Sepetim</span>
+	            </a>
+	        </div>
+
+	    </div>
+	</div>
+
+    <!-- KATEGORİ BANNERLARI: veritabanından (kategoriler.banner_url). Son tek kalan banner tam genişlikte görünür -->
+    <div class="container-fluid px-4 px-xxl-5 mt-4">
+        <div class="banner-izgara">
+            <a class="banner-oge" th:each="kat : ${menuKategorileri}"
+               th:if="${kat.bannerUrl != null and !#strings.isEmpty(kat.bannerUrl)}"
+               th:href="@{/urunler(kategoriId=${kat.id})}">
+                <img th:src="${kat.bannerUrl}" th:alt="${kat.ad} + ' Banner'" class="img-fluid w-100 banner-kutu"
+                     onerror="this.closest('.banner-oge').style.display='none'">
+            </a>
+        </div>
+    </div>
+
+    <!-- Ürün Gridleri: her ana kategori (Kedi, Köpek, Kuş) için yana kaydırmalı satır; veriler veritabanından gelir -->
+    <div class="container-fluid px-4 px-xxl-5 mt-5 mb-5 flex-grow-1">
+        <h3 class="icerik-baslik">Öne Çıkan Ürünler</h3>
+
+        <div th:if="${#lists.isEmpty(vitrin)}" class="alert alert-warning text-center fs-3 p-5 fw-bold" style="background-color: #fff3cd; color: #856404;">
+            Şu an mağazada hiç ürün bulunmuyor. Lütfen admin panelinden ürün ekleyin.
+        </div>
+
+        <section class="vitrin-bolum" th:each="bolum : ${vitrin}">
+            <div class="vitrin-baslik">
+                <h4 th:text="${bolum.kategoriAdi}">Kedi</h4>
+                <a th:href="@{/urunler(kategoriId=${bolum.kategoriId})}" class="vitrin-tumu">Tümünü Gör <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+
+            <div class="vitrin-kaydirma">
+                <button type="button" class="vitrin-ok vitrin-geri" aria-label="Geri"><i class="fa-solid fa-chevron-left"></i></button>
+
+                <div class="vitrin-seritler">
+                    <div class="vitrin-kart" th:each="urun : ${bolum.urunler}">
+                        <div class="card h-100 urun-karti flex-column shadow-sm">
+                            <a th:href="@{/urun/{id}(id=${urun.id})}" class="urun-linki d-flex flex-column h-100">
+
+                                <div class="urun-resim-kutu">
+                                    <img th:src="${urun.resimUrl != null and !#strings.isEmpty(urun.resimUrl)} ? ${urun.resimUrl} : @{/images/urunler/urun-yok.svg}"
+                                         th:alt="${urun.urunAdi}" class="img-fluid" alt="Ürün Resmi" loading="lazy"
+                                         onerror="this.onerror=null;this.src='/images/urunler/urun-yok.svg'">
+                                </div>
+
+                                <div class="card-body d-flex flex-column p-5">
+                                    <div class="urun-isim" th:text="${urun.urunAdi}">Ürün Adı</div>
+
+                                    <div class="text-warning mb-4" style="font-size: 1.8rem;">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                    </div>
+
+                                    <div class="fiyat mb-5 mt-auto" th:text="${urun.fiyat} + ' TL'">0 TL</div>
+                                </div>
+                            </a>
+
+                            <div class="p-5 pt-0 mt-auto">
+                                <form th:action="@{/sepete-ekle}" action="/sepete-ekle" method="post">
+                                    <input type="hidden" name="urunId" th:value="${urun.id}">
+                                    <button type="submit" class="btn btn-sepete-ekle w-100"><i class="fa-solid fa-cart-plus me-3"></i> SEPETE EKLE</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="vitrin-ok vitrin-ileri" aria-label="İleri"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </section>
+    </div>
+
+	<!-- Yükseltilmiş Lacivert Footer -->
+	<footer th:fragment="alt" class="text-white text-center mt-auto w-100 d-flex align-items-center justify-content-center"
+	        style="background-color: var(--pet-lacivert); border-top: 8px solid var(--pet-turuncu); min-height: 360px; padding: 60px 25px;">
+	    <div class="container-fluid">
+	        <h2 class="fw-bold mb-4" style="font-size: 2.8rem;">
+	            <i class="fa-solid fa-paw me-2" style="color: var(--pet-turuncu);"></i>PetShop Otomasyonu
+	        </h2>
+	        <p class="text-light opacity-90 fw-bold mb-0 mx-auto" style="font-size: 1.75rem; line-height: 2.1;">
+	            Altınşehir Mah. / Adıyaman   |  
+	            📞 Telefon: 0 (212) 123 62 55 - 56   |  
+	            📱 Mobil Hat: 0 (539) 123 12 34 <br>
+	            Mağaza Çalışma Saatleri  🕑 09:00 - 20:00   |   Pazar Günleri Kapalıyız
+	        </p>
+	    </div>
+	</footer>
+
+    <!-- Sağ Alt AI Butonu -->
+    <th:block th:replace="~{ai-sohbet :: sohbet}"></th:block>
+
+    <!-- Vitrin satırlarındaki ok düğmeleri -->
+    <script th:inline="none">
+    document.querySelectorAll('.vitrin-kaydirma').forEach(function (kutu) {
+        var serit = kutu.querySelector('.vitrin-seritler');
+        var geri = kutu.querySelector('.vitrin-geri');
+        var ileri = kutu.querySelector('.vitrin-ileri');
+
+        function durumuGuncelle() {
+            var tasma = serit.scrollWidth > serit.clientWidth + 8;
+            geri.disabled = !tasma || serit.scrollLeft <= 8;
+            ileri.disabled = !tasma || serit.scrollLeft + serit.clientWidth >= serit.scrollWidth - 8;
+        }
+
+        geri.addEventListener('click', function () { serit.scrollBy({ left: -serit.clientWidth, behavior: 'smooth' }); });
+        ileri.addEventListener('click', function () { serit.scrollBy({ left: serit.clientWidth, behavior: 'smooth' }); });
+        serit.addEventListener('scroll', durumuGuncelle, { passive: true });
+        window.addEventListener('resize', durumuGuncelle);
+        window.addEventListener('load', durumuGuncelle);
+        durumuGuncelle();
+    });
+    </script>
+
+</body>
+</html>

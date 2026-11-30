@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Parolamı Unuttum | PetShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/auth.css}" href="/css/auth.css">
+</head>
+<body>
+<main class="auth-sayfa">
+
+    <a th:href="@{/}" href="/" class="auth-logo"><i class="fa-solid fa-paw"></i> PetShop</a>
+
+    <h1 class="auth-baslik">Parolamı Unuttum</h1>
+    <p class="auth-aciklama">Hesabınızın e-posta adresini yazın. Şifrenizi yenilemeniz için size bir bağlantı göndereceğiz.</p>
+
+    <div th:if="${gonderildi}" class="bildirim basari">
+        Bu e-posta adresi kayıtlıysa şifre sıfırlama bağlantısı gönderildi. Lütfen gelen kutunuzu (ve istenmeyen e-posta klasörünü) kontrol edin.
+        Bağlantı 30 dakika geçerlidir.
+    </div>
+
+    <!-- th:action CSRF token'ını otomatik ekler -->
+    <form th:action="@{/parolami-unuttum}" action="/parolami-unuttum" method="post">
+        <div class="alan">
+            <label for="eposta"><span class="zorunlu">*</span>Email</label>
+            <input type="email" id="eposta" name="eposta" required autofocus autocomplete="email">
+        </div>
+
+        <button type="submit" class="btn-siyah">Bağlantı Gönder</button>
+    </form>
+
+    <a th:href="@{/login}" href="/login" class="parola-link">&larr; Üye girişine dön</a>
+
+</main>
+
+<script th:src="@{/js/auth.js}" src="/js/auth.js"></script>
+</body>
+</html>

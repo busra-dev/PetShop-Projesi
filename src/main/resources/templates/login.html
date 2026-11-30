@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üye Girişi | PetShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/auth.css}" href="/css/auth.css">
+</head>
+<body>
+
+<main class="auth-sayfa">
+
+    <a th:href="@{/}" href="/" class="auth-logo"><i class="fa-solid fa-paw"></i> PetShop</a>
+
+    <nav class="auth-sekmeler">
+        <a th:href="@{/login}" href="/login" class="aktif">Üye Girişi</a>
+        <a th:href="@{/uye-ol}" href="/uye-ol">Üye Ol</a>
+    </nav>
+
+    <!-- Spring Security: /login?error ve kayıt sonrası /login?kayitBasarili -->
+    <div th:if="${param.error}" class="bildirim hata">E-posta veya şifre hatalı.</div>
+    <div th:if="${param.kayitBasarili}" class="bildirim basari">Hesabınız oluşturuldu. Giriş yapabilirsiniz.</div>
+    <div th:if="${param.sifreYenilendi}" class="bildirim basari">Şifreniz güncellendi. Yeni şifrenizle giriş yapabilirsiniz.</div>
+    <div th:if="${param.oauthHata}" class="bildirim hata">Google/Facebook ile giriş tamamlanamadı. E-posta adresiniz paylaşılmamış ya da hesabınız pasif olabilir; lütfen e-posta ve şifrenizle giriş yapın.</div>
+    <div id="yakinda-bildirim" class="bildirim bilgi" hidden></div>
+
+    <div class="sosyal">
+        <!-- Anahtarlar tanımlıysa gerçek OAuth bağlantısı; değilse href="#" kalır ve auth.js bilgi mesajı gösterir -->
+        <a th:href="${googleAktif} ? @{/oauth2/authorization/google} : '#'"
+           href="#" class="google" data-yakinda="Google ile giriş şu anda kullanılamıyor. Lütfen e-posta ve şifrenizle giriş yapın.">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            Google ile giriş yap
+        </a>
+        <a th:href="${facebookAktif} ? @{/oauth2/authorization/facebook} : '#'"
+           href="#" class="facebook" data-yakinda="Facebook ile giriş şu anda kullanılamıyor. Lütfen e-posta ve şifrenizle giriş yapın.">
+            <i class="fa-brands fa-facebook-f"></i>
+            Facebook ile giriş yap
+        </a>
+    </div>
+
+    <div class="ayrac">ya da</div>
+
+    <!-- th:action CSRF token'ını otomatik ekler. Alan adları: email (GuvenlikAyar.usernameParameter) ve password -->
+    <form th:action="@{/login}" action="/login" method="post">
+        <div class="alan">
+            <label for="email"><span class="zorunlu">*</span>Email</label>
+            <input type="email" id="email" name="email" required autofocus autocomplete="email">
+        </div>
+
+        <div class="alan sifre">
+            <label for="password"><span class="zorunlu">*</span>Şifre</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+            <button type="button" class="goz" data-goz aria-label="Şifreyi göster"><i class="fa-regular fa-eye"></i></button>
+        </div>
+
+        <button type="submit" class="btn-siyah">Üye Girişi</button>
+    </form>
+
+    <a th:href="@{/parolami-unuttum}" href="/parolami-unuttum" class="parola-link">Parolamı Unuttum</a>
+
+</main>
+
+<script th:src="@{/js/auth.js}" src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+{
+  "intents": [
+    {
+      "tag": "selamlama",
+      "patterns": ["Merhaba", "Selam", "Nasılsın", "Hey", "İyi günler", "Orada mısın?", "Naber"],
+      "responses": [
+        "Merhaba! Ben PetShop Akıllı Asistanı. Size ve minik dostunuza nasıl yardımcı olabilirim?",
+        "Selamlar! Evcil hayvanınızın bakımı veya ürün tavsiyesi için buradayım."
+      ],
+      "urun_etiketi": null
+    },
+    {
+      "tag": "kedi_tuy_dokulmesi",
+      "patterns": [
+        "Kedimin tüyleri çok dökülüyor ne yapmalıyım?",
+        "Kedilerde tüy yumağı sorunu nasıl çözülür?",
+        "Kedim sürekli tüy kusuyor",
+        "Tüy dökümünü azaltan ürün var mı?",
+        "Malt macunu ne işe yarar?"
+      ],
+      "responses": [
+        "Kedilerde yoğun tüy dökülmesi ve tüy yumağı problemleri için sindirimi kolaylaştıran malt macunları ve somon yağı takviyeleri önerilir."
+      ],
+      "urun_etiketi": "malt_macunu"
+    },
+    {
+      "tag": "kedi_kisir_mama",
+      "patterns": [
+        "Kısırlaştırılmış kedi maması öneriniz var mı?",
+        "Kedimi yeni kısırlaştırdım hangi mamayı almalıyım?",
+        "Kısır kedi maması farkı nedir?",
+        "Kısır kedi için mama tavsiyesi"
+      ],
+      "responses": [
+        "Kısırlaştırılmış kedilerin kilo kontrolünü sağlamak ve idrar yolu sağlığını korumak için mineral oranı dengelenmiş özel mamalar kullanılmalıdır."
+      ],
+      "urun_etiketi": "kisir_kedi_mamasi"
+    },
+    {
+      "tag": "kopek_tuvalet_egitimi",
+      "patterns": [
+        "Yavru köpeğime tuvalet eğitimi nasıl verebilirim?",
+        "Köpeğim eve çişini yapıyor ne yapmalıyım?",
+        "Tuvalet eğitimi için hangi ürünü almalıyım?",
+        "Çiş alıştırma damlası nasıl kullanılır?"
+      ],
+      "responses": [
+        "Yavru köpeklerde tuvalet eğitimi sürecini hızlandırmak için çiş alıştırma damlaları ve emici tuvalet pedleri kullanabilirsiniz."
+      ],
+      "urun_etiketi": "tuvalet_pedi"
+    },
+    {
+      "tag": "kopek_dis_kasintisi",
+      "patterns": [
+        "Köpeğim eşyaları ısırıyor ne yapmalıyım?",
+        "Yavru köpeğimin dişleri kaşınıyor",
+        "Köpeklerde diş kaşıma oyuncağı önerisi",
+        "Kemirme huyunu engellemek için ne alabilirim?"
+      ],
+      "responses": [
+        "Diş çıkarma döneminde köpeğinizin diş kaşıntısını hafifletmek ve evdeki eşyaları korumak için medikal kauçuk diş oyuncakları tercih edilmelidir."
+      ],
+      "urun_etiketi": "dis_oyuncagi"
+    },
+    {
+      "tag": "kus_tuy_yolma",
+      "patterns": [
+        "Papağanım neden tüylerini yoluyor?",
+        "Kuşum tüylerini döküyor ve yoluyor",
+        "Kuşlarda tüy stresine ne iyi gelir?",
+        "Kuş tüy bakımı için ne kullanılır?"
+      ],
+      "responses": [
+        "Kuşlarda tüy yolma stres veya vitamin eksikliğinden kaynaklanabilir. B vitamini damlaları ve tüy bakım spreyleri tüylerin sağlıklı çıkmasını destekler."
+      ],
+      "urun_etiketi": "kus_b_vitamini"
+    },
+    {
+      "tag": "kus_gaga_bakimi",
+      "patterns": [
+        "Gaga taşı ne işe yarar?",
+        "Mürekkep balığı kemiği ne için kullanılır?",
+        "Kuşumun gagası uzadı ne yapmalıyım?",
+        "Kuşlarda kalsiyum takviyesi"
+      ],
+      "responses": [
+        "Kuşların gaga yapılarını törpülemeleri ve gaga sağlıklarını korumaları için gaga taşı ile mineral içeren gaga kemikleri kullanılmalıdır."
+      ],
+      "urun_etiketi": "gaga_tasi"
+    },
+    {
+      "tag": "kargo_sorgulama",
+      "patterns": [
+        "Kargom ne zaman yola çıkar?",
+        "Siparişim kaç gün içinde teslim edilir?",
+        "Kargo takip numaramı nereden öğrenebilirim?",
+        "Siparişim kargolanmadı"
+      ],
+      "responses": [
+        "Siparişleriniz genellikle 24 saat içinde kargoya teslim edilir. Güncel kargo durumunuzu mobil uygulamamızdaki 'Siparişlerim' sekmesinden takip edebilirsiniz."
+      ],
+      "urun_etiketi": null
+    },
+    {
+      "tag": "iade_sartlari",
+      "patterns": [
+        "Aldığım ürünü nasıl iade edebilirim?",
+        "İade süresi kaç gündür?",
+        "Kusurlu ürün gönderildi iade nasıl olur?",
+        "Değişim yapıyor musunuz?"
+      ],
+      "responses": [
+        "Açılmamış ve ambalajı bozulmamış ürünleri 14 gün içerisinde ücretsiz iade edebilirsiniz. Detaylara 'İade Koşulları' menüsünden ulaşabilirsiniz."
+      ],
+      "urun_etiketi": null
+    },
+    {
+      "tag": "kopek_mama_su_kabi",
+      "patterns": [
+        "Köpek mama kabı istiyorum",
+        "Köpek su kabı önerisi",
+        "Kaymaz tabanlı mama kabı var mı?",
+        "Çelik mama kabı arıyorum",
+        "Köpeğim için mama ve su kabı"
+      ],
+      "responses": [
+        "Hijyenik, kolay temizlenebilir ve devrilmeyi önleyen kaymaz tabanlı paslanmaz çelik veya seramik mama ve su kaplarımızı tercih edebilirsiniz."
+      ],
+      "urun_etiketi": "mama_ve_su_kabi"
+    },
+    {
+      "tag": "kopek_tasma_gezdirme",
+      "patterns": [
+        "Köpek tasması istiyorum",
+        "Göğüs tasması önerisi",
+        "Otomatik gezdirme kayışı var mı?",
+        "Köpeğimi gezdirmek için tasma arıyorum",
+        "Boyun tasması"
+      ],
+      "responses": [
+        "Yürüyüşlerde köpeğinizin boynuna baskı yapmayan ergonomik göğüs tasmaları ve dayanıklı gezdirme kayışlarımız en güvenli seçenektir."
+      ],
+      "urun_etiketi": "tasma"
+    },
+    {
+      "tag": "kopek_yavru_mama",
+      "patterns": [
+        "Yavru köpek maması istiyorum",
+        "Köpek maması önerisi",
+        "Düşük tahıllı köpek maması var mı?",
+        "Köpeğim için besleyici mama tavsiyesi"
+      ],
+      "responses": [
+        "Köpeğinizin yaş ve ırk özelliklerine uygun, yüksek proteinli ve düşük tahıllı kuru mamalarımız sağlıklı gelişimini destekler."
+      ],
+      "urun_etiketi": "kopek_mamasi"
+    },
+    {
+      "tag": "kus_kumu",
+      "patterns": [
+        "Kuş kumu istiyorum",
+        "Muhabbet kuşu kumu ne işe yarar?",
+        "Anasonlu kuş kumu var mı?",
+        "Kuşumun sindirimi için ne almalıyım?",
+        "Kafes taban kumu"
+      ],
+      "responses": [
+        "Kuşların yedikleri tohumları taşlıklarında kolayca öğütebilmeleri ve sindirim sistemlerinin düzenli çalışması için anasonlu mineral kuş kumları kullanılmalıdır."
+      ],
+      "urun_etiketi": "kus_kumu"
+    },
+    {
+      "tag": "kus_vitamini",
+      "patterns": [
+        "Kuş vitamini istiyorum",
+        "Muhabbet kuşu için vitamin önerisi",
+        "Kuşum halsiz hangi vitamini vermeliyim?",
+        "Sıvı kuş vitamini var mı?",
+        "Kuş bağışıklık güçlendirici"
+      ],
+      "responses": [
+        "Kuşların bağışıklık sistemini güçlendirmek, enerji seviyelerini artırmak ve tüy değişim dönemlerini rahat atlatmalarını sağlamak için suyuna damlatılan multivitamin takviyeleri önerilir."
+      ],
+      "urun_etiketi": "kus_vitamini"
+    },
+    {
+      "tag": "kus_yemi",
+      "patterns": [
+        "Kuş yemi istiyorum",
+        "Muhabbet kuşu yemi önerisi",
+        "Karışık kuş yemi var mı?",
+        "Sultan papağanı yemi",
+        "Vitaminli kuş yemi"
+      ],
+      "responses": [
+        "Taze tohumlardan oluşan, tozdan arındırılmış ve vitamin katkılı karışık kuş yemlerimiz dostunuzun günlük enerji ihtiyacını eksiksiz karşılar."
+      ],
+      "urun_etiketi": "kus_yemi"
+    },
+    {
+      "tag": "kedi_kumu",
+      "patterns": [
+        "Kedi kumu istiyorum",
+        "Kedi kumu önerisi",
+        "Hangi kedi kumunu almalıyım?",
+        "Topaklanan kedi kumu var mı?",
+        "Koku yapmayan kedi kumu tavsiyesi",
+        "Bentonit kedi kumu",
+        "Silika kedi kumu"
+      ],
+      "responses": [
+        "Koku hapsedici özelliğe sahip, tozsuz ve yüksek topaklanan bentonit veya aktif karbonlu kedi kumlarımız kedinizin hijyeni için en ideal seçeneklerdir."
+      ],
+      "urun_etiketi": "kedi_kumu"
+    },
+    {
+      "tag": "tasima_cantasi",
+      "patterns": [
+        "Kedi taşıma çantası var mı?",
+        "Astronot çanta istiyorum",
+        "Köpek taşıma kabı",
+        "Veterinere götürmek için çanta arıyorum",
+        "Kedi taşıma kafesi"
+      ],
+      "responses": [
+        "Seyahatlerde ve veteriner ziyaretlerinde dostunuzun strese girmemesi için hava kanallı astronot sırt çantaları veya sert plastik taşıma kaplarını tercih edebilirsiniz."
+      ],
+      "urun_etiketi": "tasima"
+    },
+    {
+      "tag": "kedi_kopek_yatagi",
+      "patterns": [
+        "Kedi yatağı istiyorum",
+        "Köpek yatağı önerisi",
+        "Peluş kedi yuvası var mı?",
+        "Kedim için yumuşak yatak arıyorum"
+      ],
+      "responses": [
+        "Evcil dostunuzun konforlu uyuması ve eklem sağlığı için yıkanabilir, yumuşak dokulu peluş yataklarımızı inceleyebilirsiniz."
+      ],
+      "urun_etiketi": "yatak"
+    },
+    {
+      "tag": "tarak_bakim",
+      "patterns": [
+        "Kedi tarağı istiyorum",
+        "Furminatör tarak var mı?",
+        "Tüy toplayıcı tarak önerisi",
+        "Köpek tarağı arıyorum"
+      ],
+      "responses": [
+        "Ölü tüyleri nazikçe temizlemek ve evdeki tüy dökülmesini azaltmak için furminatör veya çift taraflı bakım taraklarını kullanabilirsiniz."
+      ],
+      "urun_etiketi": "tarak"
+    },
+    {
+      "tag": "bilinmeyen",
+      "patterns": [],
+      "responses": [
+        "Üzgünüm, bu konuyu tam anlayamadım. Ben evcil hayvan bakımı, beslenme ve pet shop ürünleri konusunda size yardımcı olabilirim. Lütfen sorunuzu farklı bir şekilde sormayı deneyin."
+      ],
+      "urun_etiketi": null
+    }
+  ]
+}
