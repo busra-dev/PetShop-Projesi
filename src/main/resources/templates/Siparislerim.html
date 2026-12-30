@@ -23,8 +23,8 @@
 <div class="container-fluid px-4 px-xxl-5 mt-5 mb-5 flex-grow-1">
     <h3 class="icerik-baslik">Siparişlerim</h3>
 
-    <div th:if="${#lists.isEmpty(siparisler)}" class="alert alert-warning text-center p-5">
-        <img th:src="@{/gorseller/bos-durum.jpg}" alt="" class="img-fluid mb-4" style="max-width: 380px; border-radius: 12px;" onerror="this.style.display='none'">
+    <div th:if="${#lists.isEmpty(siparisler)}" class="alert alert-warning text-center p-4">
+        <img th:src="@{/images/urunler/bos-durum.jpg}" alt="" class="img-fluid mb-3" style="max-width: 220px; border-radius: 12px;" onerror="this.style.display='none'">
         <div class="fw-bold mb-3">Henüz bir siparişiniz yok.</div>
         <a th:href="@{/urunler}" class="btn btn-sepete-ekle">ALIŞVERİŞE BAŞLA</a>
     </div>
@@ -37,10 +37,16 @@
                       th:text="${#temporals.format(siparis.siparisTarihi, 'dd.MM.yyyy HH:mm')}">01.01.2026 10:00</span>
             </div>
             <div class="d-flex align-items-center gap-3">
-                <span class="badge bg-primary fs-6" th:text="${siparis.siparisDurumu}">Hazırlanıyor</span>
+                <span class="badge fs-6"
+                      th:classappend="${siparis.siparisDurumu == 'Ödeme Bekleniyor' or siparis.siparisDurumu == 'Ödeme İncelemede'} ? ' bg-warning text-dark' : (${siparis.siparisDurumu == 'Ödeme Başarısız' or siparis.siparisDurumu == 'Ödeme Süresi Doldu'} ? ' bg-danger' : ' bg-primary')"
+                      th:text="${siparis.siparisDurumu}">Hazırlanıyor</span>
                 <span class="fw-bold fs-5"
                       th:text="${#numbers.formatDecimal(siparis.toplamTutar, 1, 'POINT', 2, 'COMMA')} + ' TL'">0 TL</span>
             </div>
+        </div>
+        <div class="card-body border-top py-2" th:if="${siparis.teslimatAdresi != null}">
+            <span class="text-muted small"><i class="fa-solid fa-location-dot me-1"></i>Teslimat adresi</span>
+            <div th:text="${siparis.teslimatAdresi}"></div>
         </div>
         <div class="card-body p-0">
             <table class="table align-middle mb-0">

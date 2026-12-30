@@ -31,3 +31,11 @@ docker compose logs -f app ai db
 ## E-posta ayarı
 
 Şifre sıfırlama e-postalarını gerçekten göndermek için SMTP bilgilerini `.env` dosyasına ekleyip Compose `app.environment` bölümüne `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD` ve ilgili STARTTLS değişkenlerini tanımlayın. Bu bilgiler kaynak koda veya Docker imajına yazılmamalıdır.
+
+## Iyzico ödeme ayarı
+
+Iyzico Checkout Form kullanılır. Yerel deneme için `.env` dosyasına Iyzico sandbox `IYZICO_API_KEY` ve `IYZICO_SECRET_KEY` değerlerini ekleyin. `IYZICO_BASE_URL` varsayılan olarak `https://sandbox-api.iyzipay.com` adresidir. Canlı ödemeye geçerken Iyzico üretim bilgileri ile `https://api.iyzipay.com` kullanın. API anahtarlarını kaynak koduna eklemeyin.
+
+Iyzico, ödeme sonrasında kullanıcının tarayıcısını `PETSHOP_SITE_URL/odeme/iyzico/callback` adresine POST ile döndürür. Bu callback sağlayıcı tarafından erişilebilir bir HTTPS adresinde olmalıdır. `localhost` üzerinde form başlatma denenebilir, ancak iyzico yerel makineye dönemeyeceği için uçtan uca ödeme testi tamamlanamaz. Sandbox uçtan uca denemesinde HTTPS tüneli veya test sunucusu kullanıp `PETSHOP_SITE_URL` değerini o adrese ayarlayın.
+
+Üye işyeri panelinde Instant Fraud Notifications (IFN) callback adresini `https://<alan-adınız>/odeme/iyzico/fraud-callback` olarak tanımlayın. Ödeme ilk kontrolde incelemeye düşerse sipariş beklemede kalır. IFN bildirimi geldiğinde uygulama bildirime doğrudan güvenmez, payment ID ile iyzico'dan son durumu tekrar alıp imza ve tutarları doğrular. Yalnızca doğrulanan onay siparişi hazırlar. Ret sonucu stok rezervasyonunu geri bırakır.

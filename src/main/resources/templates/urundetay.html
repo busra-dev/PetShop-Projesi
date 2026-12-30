@@ -11,19 +11,19 @@
 
     <style>
         .detay-wrapper {
-            padding: 45px 70px;
+            padding: 22px 32px;
         }
         .detay-breadcrumb {
-            font-size: 1.5rem;
-            margin-bottom: 40px;
+            font-size: 1rem;
+            margin-bottom: 24px;
         }
-        /* Sol Fotoğraf Alanı: Ekranı dolduran, büyük ve orantılı kutu */
+        /* Sol fotoğraf alanı */
         .detay-resim-kutusu {
             width: 100%;
-            height: 640px !important;
-            padding: 45px !important;
-            border: 2px solid #e2e8f0 !important;
-            border-radius: 22px !important;
+            height: clamp(250px, 30vw, 420px);
+            padding: 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -35,54 +35,59 @@
             height: 85%;
             object-fit: contain;
         }
-        /* Sağ Ürün Bilgileri: Büyük ve Okunaklı Ölçek */
+        /* Ürün bilgileri */
         .detay-kategori {
-            font-size: 1.5rem;
+            font-size: 1rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.8px;
         }
         .detay-baslik {
-            font-size: 3rem !important;
+            font-size: clamp(1.6rem, 2.6vw, 2.2rem) !important;
             font-weight: 800 !important;
             line-height: 1.25 !important;
-            margin-bottom: 22px !important;
+            margin-bottom: 14px !important;
         }
         .detay-yildiz {
-            font-size: 2rem;
-            margin-bottom: 24px;
+            font-size: 1.2rem;
+            margin-bottom: 14px;
         }
         .detay-fiyat {
-            font-size: 3.8rem !important;
+            font-size: 2.1rem !important;
             font-weight: 800 !important;
-            margin-bottom: 24px !important;
+            margin-bottom: 16px !important;
         }
         .detay-stok-rozet {
-            font-size: 1.45rem !important;
-            padding: 14px 26px !important;
-            border-radius: 12px !important;
+            font-size: 1rem !important;
+            padding: 8px 14px !important;
+            border-radius: 8px !important;
         }
         .detay-aciklama {
-            font-size: 1.65rem !important;
-            line-height: 1.75 !important;
+            font-size: 1.05rem !important;
+            line-height: 1.6 !important;
             color: #1e293b;
-            margin-bottom: 40px !important;
+            margin-bottom: 22px !important;
         }
-        /* Adet ve Sepete Ekle Butonu: Büyük ve Tok */
+        /* Adet ve sepete ekle */
         .detay-adet-input {
-            width: 140px !important;
-            height: 84px !important;
-            font-size: 2rem !important;
-            font-weight: 800 !important;
-            border: 2px solid #cbd5e1 !important;
-            border-radius: 16px !important;
+            width: 84px !important;
+            height: 48px !important;
+            font-size: 1rem !important;
+            font-weight: 700 !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 8px !important;
         }
         .detay-sepet-btn {
-            height: 84px !important;
-            max-width: 480px !important;
-            font-size: 1.85rem !important;
-            font-weight: 800 !important;
-            border-radius: 16px !important;
+            height: 48px !important;
+            max-width: 330px !important;
+            font-size: 1rem !important;
+            font-weight: 700 !important;
+            border-radius: 8px !important;
+        }
+        @media (max-width: 767.98px) {
+            .detay-wrapper { padding: 16px 12px; }
+            .detay-resim-kutusu { height: 250px; }
+            .detay-breadcrumb { margin-bottom: 16px; }
         }
     </style>
 </head>
@@ -92,13 +97,12 @@
 <div th:replace="~{index :: ust}"></div>
 
 <!-- Sepete ekleme / sipariş sonrası bilgi ve hata mesajları -->
-<div class="container-fluid px-5 mt-4" th:if="${mesaj != null or hata != null}">
-    <div class="alert alert-success fs-4 p-4 mb-0" th:if="${mesaj != null}" th:text="${mesaj}"></div>
-    <div class="alert alert-danger fs-4 p-4 mb-0" th:if="${hata != null}" th:text="${hata}"></div>
+<div class="container-fluid px-3 px-lg-4 mt-3" th:if="${mesaj != null or hata != null}">
+    <div class="alert alert-success fs-6 p-3 mb-0" th:if="${mesaj != null}" th:text="${mesaj}"></div>
+    <div class="alert alert-danger fs-6 p-3 mb-0" th:if="${hata != null}" th:text="${hata}"></div>
 </div>
 
-<!-- Tam Ekran Ferah Orta Bölüm -->
-<div class="container-fluid detay-wrapper flex-grow-1 d-flex flex-column justify-content-center">
+<div class="container-fluid detay-wrapper flex-grow-1 d-flex flex-column">
 
     <nav class="detay-breadcrumb">
         <a th:href="@{/}" class="text-decoration-none">Ana Sayfa</a>
@@ -109,7 +113,7 @@
     </nav>
 
     <div class="row g-5 align-items-center">
-        <!-- Sol Sütun (%50): Büyük Ürün Fotoğrafı -->
+        <!-- Sol sütun -->
         <div class="col-lg-6">
             <div class="detay-resim-kutusu">
                 <img th:src="${urun.resimUrl != null and !#strings.isEmpty(urun.resimUrl)} ? ${urun.resimUrl} : @{/images/urunler/urun-yok.svg}"
@@ -118,7 +122,7 @@
             </div>
         </div>
 
-        <!-- Sağ Sütun (%50): Büyük Ürün Bilgileri ve Buton -->
+        <!-- Sağ sütun -->
         <div class="col-lg-6 ps-lg-5">
             <div class="text-muted mb-2 detay-kategori" th:if="${urun.kategori != null}" th:text="${urun.kategori.kategoriAdi}">Kategori</div>
 
@@ -143,7 +147,7 @@
                 <input type="hidden" name="urunId" th:value="${urun.id}">
                 <input type="hidden" name="donus" th:value="'/urun/' + ${urun.id}">
 
-                <div class="d-flex gap-4 align-items-stretch">
+                <div class="d-flex gap-3 align-items-stretch">
                     <input type="number" name="miktar" value="1" min="1" th:max="${urun.stokMiktari}"
                            class="form-control text-center detay-adet-input" aria-label="Adet"
                            th:disabled="${urun.stokMiktari <= 0}">

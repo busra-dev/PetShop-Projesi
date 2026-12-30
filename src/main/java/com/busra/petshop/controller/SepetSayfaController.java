@@ -1,7 +1,6 @@
 package com.busra.petshop.controller;
 
 import com.busra.petshop.entity.Kullanici;
-import com.busra.petshop.entity.Siparis;
 import com.busra.petshop.entity.SepetUrun;
 import com.busra.petshop.service.KullaniciService;
 import com.busra.petshop.service.SepetService;
@@ -81,22 +80,7 @@ public class SepetSayfaController {
 
     @PostMapping("/siparis-ver")
     public String siparisVer(Principal principal, RedirectAttributes yonlendirme) {
-        Kullanici kullanici = aktifKullanici(principal);
-        if (kullanici == null) {
-            return "redirect:/login";
-        }
-        try {
-            Siparis siparis = siparisService.sepetiSiparisYap(kullanici);
-            if (siparis == null) {
-                yonlendirme.addFlashAttribute("hata", "Sepetiniz boş.");
-                return "redirect:/sepet";
-            }
-            yonlendirme.addFlashAttribute("mesaj", "Siparişiniz alındı. Sipariş No: " + siparis.getId());
-            return "redirect:/siparislerim";
-        } catch (IllegalStateException e) { // stok yetersiz
-            yonlendirme.addFlashAttribute("hata", e.getMessage());
-            return "redirect:/sepet";
-        }
+        return aktifKullanici(principal) == null ? "redirect:/login" : "redirect:/odeme";
     }
 
     @GetMapping("/siparislerim")
@@ -106,7 +90,7 @@ public class SepetSayfaController {
             return "redirect:/login";
         }
         model.addAttribute("siparisler", siparisService.kullaniciSiparisleriniGetir(kullanici.getId()));
-        return "siparislerim";
+        return "Siparislerim";
     }
 
     private Kullanici aktifKullanici(Principal principal) {

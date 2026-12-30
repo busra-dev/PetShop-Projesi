@@ -43,7 +43,10 @@ services:
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
       AI_SERVICE_URL: http://ai:5000/predict
-      PETSHOP_SITE_URL: http://localhost:8080
+      PETSHOP_SITE_URL: ${PETSHOP_SITE_URL:-http://localhost:8080}
+      IYZICO_API_KEY: ${IYZICO_API_KEY:-}
+      IYZICO_SECRET_KEY: ${IYZICO_SECRET_KEY:-}
+      IYZICO_BASE_URL: ${IYZICO_BASE_URL:-https://sandbox-api.iyzipay.com}
     ports:
       - "8080:8080"
     restart: unless-stopped

@@ -24,8 +24,8 @@
     <h3 class="icerik-baslik">Sepetim</h3>
 
     <!-- Boş sepet -->
-    <div th:if="${#lists.isEmpty(kalemler)}" class="alert alert-warning text-center p-5">
-        <img th:src="@{/gorseller/bos-durum.jpg}" alt="" class="img-fluid mb-4" style="max-width: 380px; border-radius: 12px;" onerror="this.style.display='none'">
+    <div th:if="${#lists.isEmpty(kalemler)}" class="alert alert-warning text-center p-4">
+        <img th:src="@{/gorseller/bos-durum.jpg}" alt="" class="img-fluid mb-3" style="max-width: 220px; border-radius: 12px;" onerror="this.style.display='none'">
         <div class="fw-bold mb-3">Sepetiniz şu an boş.</div>
         <a th:href="@{/urunler}" class="btn btn-sepete-ekle">ALIŞVERİŞE BAŞLA</a>
     </div>
@@ -95,16 +95,14 @@
                         <span th:text="${#lists.size(kalemler)}">1</span>
                     </div>
                     <hr>
-                    <div class="d-flex justify-content-between mb-4 fs-4 fw-bold">
+                    <div class="d-flex justify-content-between mb-3 fs-5 fw-bold">
                         <span>Toplam</span>
                         <span th:text="${#numbers.formatDecimal(toplam, 1, 'POINT', 2, 'COMMA')} + ' TL'">0 TL</span>
                     </div>
 
-                    <form th:action="@{/siparis-ver}" action="/siparis-ver" method="post">
-                        <button type="submit" class="btn btn-sepete-ekle w-100">
-                            <i class="fa-solid fa-check me-2"></i> SİPARİŞİ TAMAMLA
-                        </button>
-                    </form>
+                    <a th:href="@{/odeme}" class="btn btn-sepete-ekle w-100">
+                        <i class="fa-solid fa-lock me-2"></i> ÖDEMEYE GEÇ
+                    </a>
                     <a th:href="@{/urunler}" class="btn btn-link w-100 mt-2">Alışverişe devam et</a>
                 </div>
             </div>

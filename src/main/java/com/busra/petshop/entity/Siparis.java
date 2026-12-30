@@ -75,4 +75,20 @@ public class Siparis {
 
     @OneToMany(mappedBy = "siparis", cascade = CascadeType.ALL)
     private List<SiparisDetay> siparisDetaylari;
+
+    @Column(length = 128, unique = true)
+    private String iyzicoToken;
+
+    @Column(length = 64)
+    private String iyzicoPaymentId;
+
+    @Column(length = 1000)
+    private String teslimatAdresi;
+
+    public String getIyzicoToken() { return iyzicoToken; }
+    public void setIyzicoToken(String iyzicoToken) { this.iyzicoToken = iyzicoToken; }
+    public String getIyzicoPaymentId() { return iyzicoPaymentId; }
+    public void setIyzicoPaymentId(String iyzicoPaymentId) { this.iyzicoPaymentId = iyzicoPaymentId; }
+    public String getTeslimatAdresi() { return teslimatAdresi; }
+    public void setTeslimatAdresi(String teslimatAdresi) { this.teslimatAdresi = teslimatAdresi; }
 }

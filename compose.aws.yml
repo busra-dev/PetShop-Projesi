@@ -1,0 +1,67 @@
+services:
+  ai:
+    build:
+      context: ./ai-service
+    expose:
+      - "5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/openapi.json', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      ai:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:?Set the private RDS JDBC URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:?Set the application database username}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?Set the application database password}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO:-update}
+      SPRING_JPA_SHOW_SQL: "false"
+      SPRING_JPA_FORMAT_SQL: "false"
+      AI_SERVICE_URL: http://ai:5000/predict
+      PETSHOP_SITE_URL: ${PETSHOP_SITE_URL:?Set the public HTTPS site URL}
+      JWT_SECRET: ${JWT_SECRET:?Set a private JWT signing secret of at least 32 bytes}
+      JWT_EXPIRATION_SECONDS: ${JWT_EXPIRATION_SECONDS:-900}
+      REFRESH_EXPIRATION_SECONDS: ${REFRESH_EXPIRATION_SECONDS:-2592000}
+      IYZICO_API_KEY: ${IYZICO_API_KEY:-}
+      IYZICO_SECRET_KEY: ${IYZICO_SECRET_KEY:-}
+      IYZICO_BASE_URL: ${IYZICO_BASE_URL:-https://sandbox-api.iyzipay.com}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SERVER_SERVLET_SESSION_COOKIE_SECURE: "true"
+      SERVER_SERVLET_SESSION_COOKIE_HTTP_ONLY: "true"
+      # iyzico callback'i tarayıcıdan cross-site POST ile döner. HTTPS arkasında
+      # SameSite=None oturum çerezinin bu dönüşte gönderilmesini sağlar.
+      SERVER_SERVLET_SESSION_COOKIE_SAME_SITE: none
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health
+      MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS: never
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  proxy:
+    image: caddy:2.11.9-alpine
+    depends_on:
+      app:
+        condition: service_started
+    environment:
+      PETSHOP_HOST: ${PETSHOP_HOST:?Set the EC2 Elastic IP}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

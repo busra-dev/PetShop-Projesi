@@ -1,0 +1,12 @@
+{
+	default_sni {$PETSHOP_HOST}
+}
+
+https://{$PETSHOP_HOST} {
+	tls {
+		issuer acme {
+			profile shortlived
+		}
+	}
+	reverse_proxy app:8080
+}

@@ -21,34 +21,34 @@
             min-height: 100vh;
         }
 
-        /* DEVASA Üst Header */
+        /* Üst header */
         .header-ust {
             background-color: #ffffff;
-            padding: 25px 0;
-            border-bottom: 3px solid #e7e7e7;
+            padding: 12px 0;
+            border-bottom: 1px solid #e7e7e7;
         }
         
         .logo-text {
             color: #111;
             font-weight: 900;
-            font-size: 3.5rem;
+            font-size: clamp(1.65rem, 2.2vw, 2.25rem);
             text-decoration: none;
             white-space: nowrap;
         }
 
-        /* Devasa Kategoriler */
+        /* Kategoriler */
         .kategori-linkleri a {
             color: var(--pet-lacivert);
             text-decoration: none;
-            padding: 15px 35px;
-            font-size: 2.6rem;
-            font-weight: 900;
-            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 8px;
             transition: all 0.3s;
             white-space: nowrap;
-            letter-spacing: 2px;
+            letter-spacing: .2px;
         }
-        .kategori-linkleri a i { font-size: 2.8rem; }
+        .kategori-linkleri a i { font-size: 1.05rem; }
         .kategori-linkleri a:hover {
             background-color: var(--pet-turuncu);
             color: white;
@@ -56,58 +56,58 @@
 
         /* Arama Çubuğu */
         .arama-kutu {
-            border: 4px solid var(--pet-turuncu);
-            border-radius: 10px;
+            border: 2px solid var(--pet-turuncu);
+            border-radius: 8px;
             overflow: hidden;
-            height: 75px;
-            max-width: 600px;
+            height: 48px;
+            max-width: 560px;
         }
         
         .arama-kutu input {
             border: none;
             box-shadow: none !important;
-            font-size: 1.6rem;
-            padding: 15px 25px;
+            font-size: 1rem;
+            padding: 8px 14px;
         }
         
         .arama-kutu button {
             background-color: var(--pet-turuncu);
             color: white;
             border: none;
-            width: 90px;
-            font-size: 2rem;
+            width: 56px;
+            font-size: 1.15rem;
         }
 
-        /* KOCAMAN İkonlar */
+        /* Header ikonları */
         .header-link {
             color: #333;
             text-decoration: none;
             display: flex;
             flex-direction: column;
             align-items: center;
-            font-size: 1.4rem;
-            font-weight: 800;
+            font-size: .85rem;
+            font-weight: 700;
             white-space: nowrap;
         }
-        .header-link i { font-size: 2.8rem; margin-bottom: 5px; }
+        .header-link i { font-size: 1.45rem; margin-bottom: 3px; }
         .header-link:hover { color: var(--pet-turuncu); }
 
         /* Yan Yana Banner Fotoğrafları */
         .banner-kutu {
-            height: 750px;
+            height: clamp(180px, 24vw, 360px);
             object-fit: cover;
             border-radius: 12px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
 
-        /* DEV Ürün Kartları */
+        /* Ürün kartları */
         .icerik-baslik {
-            font-size: 2.5rem;
-            font-weight: 900;
+            font-size: clamp(1.45rem, 2vw, 1.85rem);
+            font-weight: 800;
             color: #111;
             border-bottom: 3px solid #ddd;
-            padding-bottom: 20px;
-            margin-bottom: 40px;
+            padding-bottom: 10px;
+            margin-bottom: 22px;
         }
 
         .urun-linki { text-decoration: none; color: inherit; }
@@ -117,29 +117,29 @@
             border-radius: 12px;
             transition: transform 0.2s;
         }
-        .urun-karti:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+        .urun-karti:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
         
-        .urun-resim-kutu { padding: 40px; text-align: center; border-bottom: 2px solid #eee; }
-        .urun-resim-kutu img { height: 350px; object-fit: contain; width: 100%; }
+        .urun-resim-kutu { padding: 18px; text-align: center; border-bottom: 1px solid #eee; }
+        .urun-resim-kutu img { height: 190px; object-fit: contain; width: 100%; }
         
-        .urun-isim { font-size: 1.8rem; color: #007185; margin-bottom: 20px; font-weight: 800; line-height: 1.4; }
-        .fiyat { font-size: 3rem; font-weight: 900; color: #B12704; }
+        .urun-isim { font-size: 1.05rem; color: #007185; margin-bottom: 10px; font-weight: 700; line-height: 1.35; }
+        .fiyat { font-size: 1.45rem; font-weight: 800; color: #B12704; }
         
         .btn-sepete-ekle {
             background-color: #ffd814;
-            border: 3px solid #fcd200;
+            border: 2px solid #fcd200;
             color: #0f1111;
             border-radius: 10px;
-            font-size: 1.6rem;
-            font-weight: 800;
-            padding: 20px;
+            font-size: .95rem;
+            font-weight: 700;
+            padding: 10px 12px;
         }
         .btn-sepete-ekle:hover { background-color: #f7ca00; }
 
         .ai-chat-btn {
-            position: fixed; bottom: 50px; right: 50px; width: 100px; height: 100px;
-            border-radius: 50%; background-color: var(--pet-lacivert); color: white; font-size: 45px;
-            border: 5px solid var(--pet-turuncu); box-shadow: 0 8px 25px rgba(0,0,0,0.4); z-index: 1000; cursor: pointer;
+            position: fixed; bottom: 18px; right: 18px; width: 62px; height: 62px;
+            border-radius: 50%; background-color: var(--pet-lacivert); color: white; font-size: 27px;
+            border: 3px solid var(--pet-turuncu); box-shadow: 0 5px 16px rgba(0,0,0,0.25); z-index: 1000; cursor: pointer;
             display: flex; align-items: center; justify-content: center; transition: 0.2s;
         }
         .ai-chat-btn:hover { transform: scale(1.1); }
@@ -154,7 +154,7 @@
             position: absolute;
             top: 100%;
             left: 0;
-            min-width: 24rem;
+            min-width: 16rem;
             padding: 8px 0;
             background: #fff;
             border: 1px solid #e7e7e7;
@@ -166,9 +166,9 @@
         .menu-oge:focus-within > .menu-alt { display: block; }
         .kategori-linkleri .menu-alt a {
             display: block;
-            padding: 14px 28px;
+            padding: 10px 16px;
             border-radius: 0;
-            font-size: 1.4rem;
+            font-size: .95rem;
             font-weight: 500;
             letter-spacing: 0;
             color: #222;
@@ -176,7 +176,7 @@
         .kategori-linkleri .menu-alt a:hover { background-color: #f4f5f7; color: var(--pet-turuncu); }
 
         /* ===== Ana sayfa vitrini: her kategori için yana kaydırmalı satır ===== */
-        .vitrin-bolum { margin-bottom: 3.5rem; }
+        .vitrin-bolum { margin-bottom: 2rem; }
         .vitrin-baslik {
             display: flex;
             align-items: baseline;
@@ -184,14 +184,14 @@
             gap: 1rem;
             margin-bottom: 0.8rem;
         }
-        .vitrin-baslik h4 { margin: 0; font-size: 2.2rem; font-weight: 900; color: var(--pet-lacivert); }
-        .vitrin-tumu { font-size: 1.3rem; font-weight: 800; color: #007185; text-decoration: none; white-space: nowrap; }
+        .vitrin-baslik h4 { margin: 0; font-size: 1.35rem; font-weight: 800; color: var(--pet-lacivert); }
+        .vitrin-tumu { font-size: .95rem; font-weight: 700; color: #007185; text-decoration: none; white-space: nowrap; }
         .vitrin-tumu:hover { color: var(--pet-turuncu); }
 
         .vitrin-kaydirma { position: relative; }
         .vitrin-seritler {
             display: flex;
-            gap: 2rem;
+            gap: 1rem;
             overflow-x: auto;
             padding: 16px 6px 36px;          /* üst/alt boşluk: kart yükselince ve gölgesi kesilmesin */
             scroll-snap-type: x mandatory;
@@ -209,30 +209,37 @@
             top: 45%;
             transform: translateY(-50%);
             z-index: 5;
-            width: 64px;
-            height: 64px;
-            border: 3px solid var(--pet-turuncu);
+            width: 42px;
+            height: 42px;
+            border: 2px solid var(--pet-turuncu);
             border-radius: 50%;
             background: #fff;
             color: var(--pet-lacivert);
-            font-size: 1.6rem;
+            font-size: 1rem;
             box-shadow: 0 6px 18px rgba(0,0,0,0.2);
             cursor: pointer;
             transition: background-color 0.2s, color 0.2s, opacity 0.2s;
         }
         .vitrin-ok:hover { background-color: var(--pet-turuncu); color: #fff; }
         .vitrin-ok:disabled { opacity: 0; pointer-events: none; }   /* kaydıracak yer yoksa gizle */
-        .vitrin-geri { left: -20px; }
-        .vitrin-ileri { right: -20px; }
+        .vitrin-geri { left: -10px; }
+        .vitrin-ileri { right: -10px; }
 
         /* ===== Kategori bannerları (2 sütun; tek kalan son banner tam genişlik) ===== */
         .banner-izgara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
         .banner-oge { display: block; }
         .banner-izgara > .banner-oge:last-child:nth-child(odd) { grid-column: 1 / -1; }
-        .banner-izgara > .banner-oge:last-child:nth-child(odd) .banner-kutu { height: 760px; }
+        .banner-izgara > .banner-oge:last-child:nth-child(odd) .banner-kutu { height: clamp(200px, 27vw, 400px); }
         @media (max-width: 780px) {
             .banner-izgara { grid-template-columns: 1fr; }
-            .banner-izgara > .banner-oge:last-child:nth-child(odd) .banner-kutu { height: 650px; }
+            .header-ust { padding: 9px 0; }
+            .header-ust > .container-fluid { gap: .75rem !important; padding-left: 12px !important; padding-right: 12px !important; }
+            .header-link { font-size: .72rem; }
+            .header-link i { font-size: 1.2rem; }
+            .banner-kutu,
+            .banner-izgara > .banner-oge:last-child:nth-child(odd) .banner-kutu { height: 190px; }
+            .vitrin-ok { display: none; }
+            footer { min-height: 130px !important; padding: 20px 12px !important; }
         }
     </style>
 </head>
@@ -274,6 +281,10 @@
 	                <i class="fa-regular fa-user"></i>
 	                <span>Giriş Yap</span>
 	            </a>
+	            <a th:if="${girisYapildi}" sec:authorize="hasRole('MUSTERI')" th:href="@{/siparislerim}" class="header-link">
+	                <i class="fa-solid fa-box"></i>
+	                <span>Siparişlerim</span>
+	            </a>
 	            <form th:if="${girisYapildi}" th:action="@{/logout}" method="post" class="m-0">
 	                <button type="submit" class="header-link btn btn-link p-0 border-0">
 	                    <i class="fa-solid fa-right-from-bracket"></i>
@@ -309,7 +320,7 @@
     <div class="container-fluid px-4 px-xxl-5 mt-5 mb-5 flex-grow-1">
         <h3 class="icerik-baslik">Öne Çıkan Ürünler</h3>
 
-        <div th:if="${#lists.isEmpty(vitrin)}" class="alert alert-warning text-center fs-3 p-5 fw-bold" style="background-color: #fff3cd; color: #856404;">
+        <div th:if="${#lists.isEmpty(vitrin)}" class="alert alert-warning text-center fs-5 p-4 fw-bold" style="background-color: #fff3cd; color: #856404;">
             Şu an mağazada hiç ürün bulunmuyor. Lütfen admin panelinden ürün ekleyin.
         </div>
 
@@ -333,18 +344,18 @@
                                          onerror="this.onerror=null;this.src='/images/urunler/urun-yok.svg'">
                                 </div>
 
-                                <div class="card-body d-flex flex-column p-5">
+                                <div class="card-body d-flex flex-column p-3">
                                     <div class="urun-isim" th:text="${urun.urunAdi}">Ürün Adı</div>
 
-                                    <div class="text-warning mb-4" style="font-size: 1.8rem;">
+                                    <div class="text-warning mb-3" style="font-size: 1rem;">
                                         <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
                                     </div>
 
-                                    <div class="fiyat mb-5 mt-auto" th:text="${urun.fiyat} + ' TL'">0 TL</div>
+                                    <div class="fiyat mb-3 mt-auto" th:text="${urun.fiyat} + ' TL'">0 TL</div>
                                 </div>
                             </a>
 
-                            <div class="p-5 pt-0 mt-auto">
+                            <div class="p-3 pt-0 mt-auto">
                                 <form th:action="@{/sepete-ekle}" action="/sepete-ekle" method="post">
                                     <input type="hidden" name="urunId" th:value="${urun.id}">
                                     <button type="submit" class="btn btn-sepete-ekle w-100"><i class="fa-solid fa-cart-plus me-3"></i> SEPETE EKLE</button>
@@ -361,12 +372,12 @@
 
 	<!-- Yükseltilmiş Lacivert Footer -->
 	<footer th:fragment="alt" class="text-white text-center mt-auto w-100 d-flex align-items-center justify-content-center"
-	        style="background-color: var(--pet-lacivert); border-top: 8px solid var(--pet-turuncu); min-height: 360px; padding: 60px 25px;">
+	        style="background-color: var(--pet-lacivert); border-top: 5px solid var(--pet-turuncu); min-height: 155px; padding: 24px 18px;">
 	    <div class="container-fluid">
-	        <h2 class="fw-bold mb-4" style="font-size: 2.8rem;">
+	        <h2 class="fw-bold mb-3" style="font-size: 1.65rem;">
 	            <i class="fa-solid fa-paw me-2" style="color: var(--pet-turuncu);"></i>PetShop Otomasyonu
 	        </h2>
-	        <p class="text-light opacity-90 fw-bold mb-0 mx-auto" style="font-size: 1.75rem; line-height: 2.1;">
+	        <p class="text-light opacity-90 fw-bold mb-0 mx-auto" style="font-size: .95rem; line-height: 1.6;">
 	            Altınşehir Mah. / Adıyaman   |  
 	            📞 Telefon: 0 (212) 123 62 55 - 56   |  
 	            📱 Mobil Hat: 0 (539) 123 12 34 <br>

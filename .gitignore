@@ -7,5 +7,6 @@ target/
 .codex-pptx-build/
 output/
 *.sql
+petshop-aws-deploy.zip
 __pycache__/
 *.py[cod]

@@ -4,6 +4,7 @@ import com.busra.petshop.entity.Kullanici;
 import com.busra.petshop.entity.SifreSifirlamaToken;
 import com.busra.petshop.repository.KullaniciRepository;
 import com.busra.petshop.repository.SifreSifirlamaTokenRepository;
+import com.busra.petshop.repository.ApiYenilemeTokeniRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -24,6 +25,7 @@ public class SifreSifirlamaService {
     private static final int GECERLILIK_DAKIKA = 30;
 
     private final SifreSifirlamaTokenRepository tokenRepository;
+    private final ApiYenilemeTokeniRepository apiYenilemeTokeniRepository;
     private final KullaniciRepository kullaniciRepository;
     private final PasswordEncoder passwordEncoder;
     private final EpostaService epostaService;
@@ -31,12 +33,14 @@ public class SifreSifirlamaService {
     private final SecureRandom rastgele = new SecureRandom();
 
     public SifreSifirlamaService(SifreSifirlamaTokenRepository tokenRepository,
+                                 ApiYenilemeTokeniRepository apiYenilemeTokeniRepository,
                                  KullaniciRepository kullaniciRepository,
                                  PasswordEncoder passwordEncoder,
                                  EpostaService epostaService,
                                  // Bağlantı, istekteki Host başlığından DEĞİL buradan üretilir (Host header saldırısını önler)
                                  @Value("${petshop.site-url:http://localhost:8080}") String siteUrl) {
         this.tokenRepository = tokenRepository;
+        this.apiYenilemeTokeniRepository = apiYenilemeTokeniRepository;
         this.kullaniciRepository = kullaniciRepository;
         this.passwordEncoder = passwordEncoder;
         this.epostaService = epostaService;
@@ -83,6 +87,7 @@ public class SifreSifirlamaService {
         Kullanici kullanici = token.getKullanici();
         kullanici.setSifre(passwordEncoder.encode(yeniSifre));
         kullaniciRepository.save(kullanici);
+        apiYenilemeTokeniRepository.kullanicininTokenlariniIptalEt(kullanici.getId());
 
         token.setKullanildi(true); // tek kullanımlık
         tokenRepository.save(token);

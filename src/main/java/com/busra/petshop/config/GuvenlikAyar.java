@@ -11,6 +11,10 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
+import org.springframework.core.annotation.Order;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
+import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
@@ -19,7 +23,35 @@ import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 @EnableWebSecurity
 public class GuvenlikAyar {
 
+    /** Mobil API: Bearer JWT kullanır, cookie oturumuna ve CSRF tokenına bağlı değildir. */
     @Bean
+    @Order(1)
+    public SecurityFilterChain apiFilterChain(HttpSecurity http) throws Exception {
+        JwtGrantedAuthoritiesConverter roller = new JwtGrantedAuthoritiesConverter();
+        roller.setAuthoritiesClaimName("roles");
+        roller.setAuthorityPrefix("ROLE_");
+        JwtAuthenticationConverter jwtConverter = new JwtAuthenticationConverter();
+        jwtConverter.setJwtGrantedAuthoritiesConverter(roller);
+
+        http
+            .securityMatcher("/api/**")
+            .csrf(csrf -> csrf.disable())
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(yetki -> yetki
+                .requestMatchers("/api/auth/register", "/api/auth/login",
+                        "/api/auth/refresh", "/api/auth/logout").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/urunler/**", "/api/kategoriler/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/danisman/sor").permitAll()
+                .requestMatchers("/api/urunler/**", "/api/kategoriler/**").hasRole("ADMIN")
+                .anyRequest().authenticated())
+            .exceptionHandling(eh -> eh.authenticationEntryPoint(
+                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+            .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtConverter)));
+        return http.build();
+    }
+
+    @Bean
+    @Order(2)
     public SecurityFilterChain filterChain(HttpSecurity http,
                                            ObjectProvider<ClientRegistrationRepository> oauthKayitlari,
                                            OAuthKullaniciIslemleri oauthIslemleri) throws Exception {
@@ -28,11 +60,14 @@ public class GuvenlikAyar {
             // Sadece herkese açık sohbet endpoint'i muaf.
             .csrf(csrf -> csrf
                 .csrfTokenRequestHandler(csrfIstekIsleyici())
-                .ignoringRequestMatchers("/api/danisman/sor"))
+                .ignoringRequestMatchers("/api/danisman/sor", "/odeme/iyzico/callback",
+                        "/odeme/iyzico/fraud-callback"))
             .authorizeHttpRequests(yetki -> yetki
                 // Herkese açık sayfalar ve statik dosyalar
                 .requestMatchers("/", "/login", "/uye-ol", "/error",
-                        "/css/**", "/js/**", "/images/**", "/style.css").permitAll()
+                        "/css/**", "/js/**", "/images/**", "/style.css", "/actuator/health",
+                        "/odeme/iyzico/callback", "/odeme/iyzico/fraud-callback",
+                        "/odeme/sonuc").permitAll()
                 // Şifre sıfırlama, yasal metinler ve OAuth (Google/Facebook) uçları
                 .requestMatchers("/parolami-unuttum", "/sifre-sifirla",
                         "/uyelik-sozlesmesi", "/kvkk", "/ticari-ileti-onayi",
@@ -45,6 +80,7 @@ public class GuvenlikAyar {
 
                 // Yönetici işlemleri
                 .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/siparislerim").hasRole("MUSTERI")
                 .requestMatchers(HttpMethod.POST, "/api/urunler/**", "/api/kategoriler/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/urunler/**", "/api/kategoriler/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/urunler/**", "/api/kategoriler/**").hasRole("ADMIN")
